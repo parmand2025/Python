@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1b2a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Opening Editor</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="game-body editor-body">
+
+  <div class="game-header">
+    <a class="btn-nav" href="library.html">&#8592; Library</a>
+    <div class="game-title-block">
+      <span id="header-name" class="game-opening-name">New Opening</span>
+    </div>
+    <button class="btn-ctrl" id="btn-save" onclick="saveOpening()">&#128190; Save</button>
+  </div>
+
+  <div class="editor-layout">
+
+    <!-- ── Left column: board + controls (sticky) ── -->
+    <div class="editor-board-col">
+      <div class="board-frame">
+        <div class="board-inner">
+          <div id="rank-labels-left" class="rank-labels-col"></div>
+          <div class="board-col">
+            <div id="chessboard" class="chessboard"></div>
+            <div id="file-labels" class="file-labels-row"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="board-controls">
+        <button class="btn-ctrl" onclick="flipBoard()">&#8597; Flip</button>
+        <button class="btn-ctrl" id="btn-del-last" onclick="deleteLastMove()">&#8592; Undo Last</button>
+        <button class="btn-ctrl" id="btn-jump-end" onclick="handleJumpEnd()"
+                style="display:none" title="Return to end of sequence">&#9654; End</button>
+      </div>
+      <div id="board-preview-label" class="board-preview-label"
+           style="visibility:hidden"></div>
+    </div>
+
+    <!-- ── Right column: pending area + branch banner + metadata + move list ── -->
+    <div class="editor-right-col">
+
+      <!-- Pending move confirmation (shown at top of right col when a move is staged) -->
+      <div id="pending-area" class="pending-area" style="display:none">
+        <div class="pending-header">
+          <span class="pending-san" id="pending-san"></span>
+          <span class="pending-lbl"> — confirm move</span>
+        </div>
+        <div class="edit-field">
+          <label class="edit-label">Comment (explains the idea)</label>
+          <textarea id="pending-comment" class="edit-textarea" rows="2"
+                    placeholder="Explain the idea behind this move..."></textarea>
+        </div>
+        <div class="edit-field">
+          <label class="edit-label">Wrong-move hint (shown when player picks wrong move)</label>
+          <textarea id="pending-hint" class="edit-textarea" rows="2"
+                    placeholder="Hint shown when the wrong move is played..."></textarea>
+        </div>
+        <div class="edit-actions">
+          <button class="btn-cancel-edit" onclick="discardPending()">&#10005; Discard</button>
+          <button class="btn-save-edit"   onclick="confirmPending()">&#10003; Add Move</button>
+        </div>
+      </div>
+
+      <!-- Branch edit mode banner (shown while building or editing a branch) -->
+      <div id="branch-banner" class="branch-edit-banner" style="display:none">
+        <div id="branch-banner-title" class="panel-label">&#9135; Branch Edit Mode</div>
+        <div id="branch-banner-info" class="branch-banner-info"></div>
+        <div class="edit-field">
+          <label class="edit-label">Branch label</label>
+          <input id="branch-label-inp" class="edit-input"
+                 placeholder="e.g. King&apos;s Gambit — Accepted">
+        </div>
+        <div class="branch-movelist-header">
+          <span class="edit-label">Branch moves</span>
+          <span id="branch-move-count" class="move-count-badge"></span>
+        </div>
+        <div id="branch-move-list" class="branch-move-list"></div>
+        <div class="edit-actions">
+          <button id="branch-btn-back" class="btn-cancel-edit"
+                  onclick="popBranchContext()" style="display:none">&#8592; Back</button>
+          <button class="btn-cancel-edit" onclick="cancelBranchEdit()">&#10005; Cancel</button>
+          <button class="btn-save-edit"   onclick="confirmBranchEdit()">&#10003; Save Branch</button>
+        </div>
+      </div>
+
+      <!-- Opening metadata -->
+      <div class="meta-card">
+        <div class="panel-label">Opening Details</div>
+        <div class="meta-grid">
+
+          <label class="edit-label">Name</label>
+          <input id="f-name" class="edit-input"
+                 placeholder="e.g. Ruy Lopez — Morphy Defense"
+                 oninput="updateHeaderName()">
+
+          <label class="edit-label">ECO Code</label>
+          <input id="f-eco" class="edit-input eco-inp"
+                 placeholder="e.g. C78">
+
+          <label class="edit-label">Category</label>
+          <input id="f-category" class="edit-input"
+                 placeholder="e.g. Open Games (1.e4 e5)"
+                 list="cat-list">
+          <datalist id="cat-list"></datalist>
+
+          <label class="edit-label">Description</label>
+          <textarea id="f-desc" class="edit-textarea" rows="3"
+                    placeholder="Describe the ideas and plans of this opening..."></textarea>
+
+        </div>
+      </div>
+
+      <!-- Move sequence list -->
+      <div class="moves-card">
+        <div class="panel-label">
+          Move Sequence &nbsp;<span id="move-count" class="move-count-badge"></span>
+        </div>
+        <div id="move-list-editor"></div>
+      </div>
+
+    </div><!-- /.editor-right-col -->
+  </div><!-- /.editor-layout -->
+
+  <!-- Branch cancel confirm modal -->
+  <div id="branch-confirm-modal" class="branch-modal" style="display:none">
+    <div class="branch-modal-box">
+      <div class="branch-modal-title">&#9888; Unsaved Branch Changes</div>
+      <div class="branch-modal-sub">You have unsaved branch moves. What would you like to do?</div>
+      <div class="branch-opts">
+        <button class="btn-branch-opt"
+                onclick="confirmBranchEdit()">&#10003; Save Branch</button>
+        <button class="btn-branch-opt"
+                onclick="_forceCancelBranchEdit()">&#10005; Discard Changes</button>
+        <button class="btn-branch-opt main-line"
+                onclick="closeBranchConfirm()">&#8592; Continue Editing</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/chess.min.js"></script>
+  <script src="js/store.js"></script>
+  <script>
+    Store.ready.then(function () {
+      var id = new URLSearchParams(location.search).get('id') || 'new';
+      var opening = id === 'new'
+        ? { id: '', name: '', eco: '', category: '', description: '', moves: [] }
+        : Store.get(id);
+      if (!opening) { location.replace('library.html'); return; }
+      window.OPENING_DATA = opening;
+
+      document.title = (opening.name || 'New Opening') + ' — Editor';
+      document.getElementById('header-name').textContent = opening.name || 'New Opening';
+      document.getElementById('f-name').value     = opening.name || '';
+      document.getElementById('f-eco').value      = opening.eco || '';
+      document.getElementById('f-category').value = opening.category || '';
+      document.getElementById('f-desc').value     = opening.description || '';
+      document.getElementById('cat-list').innerHTML = Store.categories()
+        .map(function (c) { return '<option value="' + escapeHtml(c) + '">'; }).join('');
+
+      return loadScripts(['js/notes.js', 'js/editor.js']).then(function () { initEditor(); });
+    }).catch(function (err) {
+      alert('Could not load the editor: ' + err.message);
+    });
+  </script>
+</body>
+</html>
