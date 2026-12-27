@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1b2a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Chess Opening Trainer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">&#9820;</span>
+        <span class="logo-text">Chess Opening Trainer</span>
+      </div>
+      <p class="subtitle">Master the theory. Learn the ideas. Play with confidence.</p>
+      <a class="btn-edit-lib" href="library.html">&#9998; Edit Library</a>
+    </div>
+  </div>
+
+  <main class="main-content">
+
+    <!-- Random any opening -->
+    <div class="random-section">
+      <div class="random-label">&#127922; Feeling lucky? Pick a completely random opening:</div>
+      <div class="random-buttons">
+        <a class="btn-random btn-random-white" href="#" id="rand-white">&#9812; Random as White</a>
+        <a class="btn-random btn-random-black" href="#" id="rand-black">&#9818; Random as Black</a>
+      </div>
+    </div>
+
+    <details class="backup-details" id="backup-details">
+      <summary>💾 Backup &amp; restore</summary>
+      <div id="backup-panel"></div>
+    </details>
+
+    <div class="search-bar-wrap">
+      <input type="text" id="search-input" class="search-input" placeholder="Search openings..." autocomplete="off">
+    </div>
+
+    <div id="openings-container"><div class="no-results">Loading&hellip;</div></div>
+
+    <div id="no-results" class="no-results hidden">No openings match your search.</div>
+
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/backup.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

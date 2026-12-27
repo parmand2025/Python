@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1b2a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Chess Opening Trainer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="game-body">
+
+  <div class="game-header">
+    <a class="btn-nav" href="index.html">&#8592; Home</a>
+    <div class="game-title-block">
+      <span id="game-name" class="game-opening-name"></span>
+      <span id="game-eco" class="game-eco"></span>
+    </div>
+    <span id="game-color-badge" class="game-color-badge"></span>
+  </div>
+
+  <div class="game-layout">
+
+    <!-- Board column -->
+    <div class="board-column">
+      <div class="board-frame">
+        <div class="board-inner">
+          <div id="rank-labels-left" class="rank-labels-col"></div>
+          <div class="board-col">
+            <div id="chessboard" class="chessboard"></div>
+            <div id="file-labels" class="file-labels-row"></div>
+          </div>
+        </div>
+      </div>
+      <div class="board-controls">
+        <button class="btn-ctrl" id="btn-back"    onclick="goBack()">&#8592; Back</button>
+        <button class="btn-ctrl" id="btn-restart" onclick="restartGame()">&#8635; Restart</button>
+        <a      class="btn-ctrl btn-home-ctrl" href="index.html">&#8962; Home</a>
+      </div>
+    </div>
+
+    <!-- Side panel -->
+    <div class="side-panel">
+
+      <!-- Move list -->
+      <div class="move-list-card">
+        <div class="panel-label">Move List</div>
+        <div id="move-list" class="move-list"></div>
+      </div>
+
+      <!-- Comment card — includes persistent opening/variation name -->
+      <div id="comment-card" class="comment-card comment-info">
+        <div class="comment-icon" id="comment-icon">&#9432;</div>
+        <div class="comment-body">
+          <div class="comment-opening">
+            <span id="comment-eco" class="comment-eco"></span>
+            <span id="comment-op-name" class="comment-op-name"></span>
+          </div>
+          <div id="comment-text" class="comment-text">Loading...</div>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div id="progress-bar-wrap" class="progress-bar-wrap">
+        <div id="progress-bar" class="progress-bar"></div>
+        <div id="progress-label" class="progress-label"></div>
+      </div>
+
+      <!-- Edit book move -->
+      <div class="edit-section">
+        <button class="btn-edit-toggle" onclick="toggleEditSection()">&#9998; Edit Book Move</button>
+        <div id="edit-form" class="edit-form hidden">
+          <div id="edit-move-label" class="edit-move-label"></div>
+          <div class="edit-field">
+            <label class="edit-label">Move (SAN)</label>
+            <input id="edit-san" type="text" class="edit-input" placeholder="e.g. e4">
+          </div>
+          <div class="edit-field">
+            <label class="edit-label">Move comment</label>
+            <textarea id="edit-comment" class="edit-textarea" rows="2" placeholder="Explain the idea behind this move..."></textarea>
+          </div>
+          <div class="edit-field">
+            <label class="edit-label">Wrong move hint</label>
+            <textarea id="edit-hint" class="edit-textarea" rows="2" placeholder="Hint shown when a wrong move is played..."></textarea>
+          </div>
+          <div class="edit-actions">
+            <button class="btn-save-edit" onclick="saveEdit()">&#10003; Save</button>
+            <button class="btn-cancel-edit" onclick="toggleEditSection()">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Personal annotations -->
+      <div class="annotation-section">
+        <div class="panel-label">My Note <span id="annotation-move-label" class="annotation-move-label"></span></div>
+        <div id="annotation-pair" class="annotation-pair" style="display:none"></div>
+        <textarea id="annotation-input" class="annotation-input" rows="2" placeholder="Add a personal note for the last move..."></textarea>
+        <button class="btn-save-annotation" onclick="saveCurrentAnnotation()">Save Note</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Branch selector overlay — shown when game reaches a branch point -->
+  <div id="branch-selector" class="branch-modal" style="display:none">
+    <div class="branch-modal-box">
+      <div class="branch-modal-title">&#9135; Branch Point</div>
+      <div class="branch-modal-sub">Choose which line to practise:</div>
+      <div id="branch-opts" class="branch-opts"></div>
+    </div>
+  </div>
+
+  <script src="vendor/chess.min.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/progress.js"></script>
+  <script>
+    Store.ready.then(function () {
+      var params = new URLSearchParams(location.search);
+      var opening = Store.get(params.get('opening') || '');
+      var color   = params.get('color');
+      if (!opening || (color !== 'white' && color !== 'black')) {
+        location.replace('index.html');
+        return;
+      }
+      window.OPENING      = opening;
+      window.PLAYER_COLOR = color;
+
+      document.title = opening.name + ' — Chess Opening Trainer';
+      document.getElementById('game-name').textContent       = opening.name;
+      document.getElementById('game-eco').textContent        = opening.eco || '';
+      document.getElementById('comment-eco').textContent     = opening.eco || '';
+      document.getElementById('comment-op-name').textContent = opening.name;
+      var badge = document.getElementById('game-color-badge');
+      badge.className   = 'game-color-badge ' + (color === 'white' ? 'badge-white' : 'badge-black');
+      badge.textContent = color === 'white' ? '♔ White' : '♚ Black';
+
+      return loadScripts(['js/notes.js', 'js/game.js']).then(function () { initGame(); });
+    }).catch(function (err) {
+      document.getElementById('comment-text').textContent =
+        'Could not load the opening: ' + err.message;
+    });
+  </script>
+</body>
+</html>

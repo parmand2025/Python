@@ -1,0 +1,1066 @@
+/* ── Reset & base ───────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:          #0d1b2a;
+  --bg2:         #132235;
+  --bg3:         #1a2e45;
+  --border:      #1f3a5a;
+  --accent:      #38b6ff;
+  --accent2:     #1de9b6;
+  --text:        #e8f4fd;
+  --text-muted:  #7fb3d3;
+  --correct:     #1de9b6;
+  --wrong:       #ff5252;
+  --computer:    #38b6ff;
+  --info:        #a0c4e4;
+  --radius:      8px;
+
+  /* Board square size — override with media queries */
+  --sq: 62px;
+}
+
+@media (max-width: 720px)  { :root { --sq: 50px; } }
+@media (max-width: 560px)  { :root { --sq: 42px; } }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+/* ════════════════════════════════════
+   HOME PAGE
+════════════════════════════════════ */
+.page-header {
+  background: linear-gradient(135deg, #0d1b2a 0%, #1a2e45 50%, #0d2440 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 2.5rem 2rem 2rem;
+  text-align: center;
+}
+.header-inner { max-width: 900px; margin: 0 auto; }
+
+.logo { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-bottom: 0.5rem; }
+.logo-icon { font-size: 2.5rem; }
+.logo-text {
+  font-size: 2rem; font-weight: 700;
+  background: linear-gradient(135deg, #38b6ff, #1de9b6);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.subtitle { color: var(--text-muted); font-size: 1rem; }
+
+.main-content { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+
+.search-bar-wrap { margin-bottom: 2rem; }
+.search-input {
+  width: 100%; max-width: 420px;
+  padding: 0.6rem 1rem;
+  background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+  color: var(--text); font-size: 0.95rem; outline: none; transition: border-color 0.2s;
+}
+.search-input:focus { border-color: var(--accent); }
+.search-input::placeholder { color: var(--text-muted); }
+
+.category-section { margin-bottom: 2.5rem; }
+.category-title {
+  font-size: 1.1rem; font-weight: 600; color: var(--accent2);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 1rem; padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── Opening family groups ── */
+.opening-group { margin-bottom: 1.5rem; }
+.opening-group-header {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 0.5rem;
+  padding: 0.5rem 0.75rem; margin-bottom: 0.6rem;
+  background: rgba(56,182,255,0.05);
+  border: 1px solid var(--border); border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+}
+.group-name {
+  font-size: 0.95rem; font-weight: 700; color: var(--text);
+}
+.group-rand-btns { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.btn-group-rand {
+  padding: 0.3rem 0.7rem; border-radius: 5px;
+  font-size: 0.78rem; font-weight: 600; text-decoration: none;
+  transition: opacity 0.15s, transform 0.1s; white-space: nowrap;
+}
+.btn-group-rand:hover { opacity: 0.82; transform: translateY(-1px); }
+.btn-group-rand-white { background: #e8f4fd; color: #1a2e45; border: 1px solid #c0d8f0; }
+.btn-group-rand-black { background: #1a2030; color: #a0c4e4; border: 1px solid #2a3a50; }
+
+.opening-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+
+.opening-card {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.1rem; display: flex; flex-direction: column; gap: 0.4rem;
+  transition: border-color 0.2s, transform 0.15s;
+}
+.opening-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+.card-eco  { font-size: 0.72rem; font-weight: 700; color: var(--accent2); text-transform: uppercase; letter-spacing: 0.1em; }
+.card-name { font-size: 1rem; font-weight: 600; color: var(--text); }
+.card-desc { font-size: 0.83rem; color: var(--text-muted); line-height: 1.5; flex: 1; }
+.card-move-count { font-size: 0.75rem; color: var(--text-muted); }
+
+.card-actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+.btn-color {
+  flex: 1; padding: 0.45rem 0.5rem; border-radius: 6px;
+  font-size: 0.82rem; font-weight: 600; text-align: center; text-decoration: none;
+  transition: opacity 0.15s, transform 0.1s; display: block;
+}
+.btn-color:hover { opacity: 0.85; transform: translateY(-1px); }
+.btn-white { background: #e8f4fd; color: #1a2e45; border: 1px solid #c0d8f0; }
+.btn-black { background: #1a2030; color: #a0c4e4; border: 1px solid #2a3a50; }
+
+.no-results { text-align: center; color: var(--text-muted); padding: 3rem 0; font-size: 1rem; }
+.hidden { display: none !important; }
+
+/* ── Random opening banner ── */
+.random-section {
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 0.8rem 1.2rem; margin-bottom: 1.5rem;
+}
+.random-label { color: var(--text-muted); font-size: 0.9rem; white-space: nowrap; }
+.random-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.btn-random {
+  padding: 0.4rem 1rem; border-radius: 6px;
+  font-size: 0.85rem; font-weight: 600; text-decoration: none;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.btn-random:hover { opacity: 0.85; transform: translateY(-1px); }
+.btn-random-white { background: #e8f4fd; color: #1a2e45; border: 1px solid #c0d8f0; }
+.btn-random-black { background: #1a2030; color: #a0c4e4; border: 1px solid #2a3a50; }
+
+/* ════════════════════════════════════
+   GAME PAGE SHELL
+════════════════════════════════════ */
+.game-body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+
+.game-header {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0.7rem 1.25rem;
+  background: var(--bg2); border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.btn-nav {
+  padding: 0.35rem 0.8rem; background: var(--bg3);
+  border: 1px solid var(--border); border-radius: 6px;
+  color: var(--text-muted); text-decoration: none; font-size: 0.85rem;
+  white-space: nowrap; transition: border-color 0.2s;
+}
+.btn-nav:hover { border-color: var(--accent); color: var(--text); }
+
+.game-title-block {
+  flex: 1; display: flex; align-items: baseline; gap: 0.6rem; min-width: 0;
+}
+.game-opening-name {
+  font-size: 1.05rem; font-weight: 700; color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.game-eco { font-size: 0.8rem; color: var(--accent2); font-weight: 600; }
+
+.game-color-badge {
+  padding: 0.25rem 0.7rem; border-radius: 20px;
+  font-size: 0.8rem; font-weight: 700; white-space: nowrap;
+}
+.badge-white { background: #e8f4fd; color: #1a2e45; }
+.badge-black { background: #1a2030; color: #a0c4e4; border: 1px solid #2a3a50; }
+
+.game-layout {
+  display: flex; gap: 1.5rem; padding: 1.25rem;
+  flex: 1; overflow: hidden; align-items: flex-start;
+}
+
+/* ════════════════════════════════════
+   CHESS BOARD — WOODEN FRAME
+════════════════════════════════════ */
+
+.board-column { display: flex; flex-direction: column; gap: 0.9rem; flex-shrink: 0; }
+
+/* Outer wooden frame */
+.board-frame {
+  display: inline-block;
+  background:
+    linear-gradient(160deg, #5c3a1e 0%, #7a4e28 25%, #4e3018 50%, #6e4422 75%, #5c3a1e 100%);
+  padding: 18px 20px 14px 14px;
+  border-radius: 5px;
+  box-shadow:
+    0 24px 64px rgba(0,0,0,0.75),
+    0 8px 20px rgba(0,0,0,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.12),
+    inset 0 -1px 0 rgba(0,0,0,0.3);
+}
+
+/* Inner flex layout: rank labels | board+file labels */
+.board-inner { display: flex; align-items: flex-start; gap: 0; }
+
+/* Rank labels column */
+.rank-labels-col {
+  display: flex;
+  flex-direction: column;
+  width: 16px;
+  margin-right: 3px;
+  flex-shrink: 0;
+}
+.coord-rank {
+  height: var(--sq);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255, 215, 140, 0.75);
+  font-family: 'Segoe UI', sans-serif;
+  user-select: none;
+}
+
+/* Board + file labels */
+.board-col { display: flex; flex-direction: column; }
+
+/* File labels row */
+.file-labels-row {
+  display: flex;
+  margin-top: 3px;
+  padding-left: 0;
+}
+.coord-file {
+  width: var(--sq);
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255, 215, 140, 0.75);
+  font-family: 'Segoe UI', sans-serif;
+  user-select: none;
+}
+
+/* ── The 8×8 board grid ── */
+.chessboard {
+  display: grid;
+  grid-template-columns: repeat(8, var(--sq));
+  /* thin inner border between frame and squares */
+  outline: 2px solid rgba(0,0,0,0.55);
+  outline-offset: 0;
+}
+
+/* ── Individual squares ── */
+.sq {
+  width:  var(--sq);
+  height: var(--sq);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+  transition: filter 0.06s;
+}
+.sq:hover { filter: brightness(1.07); }
+
+.sq-light { background: #f0d9b5; }
+.sq-dark  { background: #b58863; }
+
+/* ── Square highlight states ── */
+.sq-selected          { background: #7fc97f !important; }
+.sq-last              { background: #cdd26a !important; }
+.sq-check             { background: #e84040 !important; }
+
+/* ── Valid move indicators ── */
+/* Dot for empty destination squares */
+.mv-dot {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30%; height: 30%;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+  z-index: 5;
+}
+/* Ring for capture destination squares */
+.mv-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 6px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ── Piece images ── */
+.piece-img {
+  width:  calc(var(--sq) * 0.9);
+  height: calc(var(--sq) * 0.9);
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  position: relative;
+  z-index: 3;
+  /* SVG pieces are crisp by default; drop-shadow adds depth */
+  filter: drop-shadow(0px 2px 3px rgba(0,0,0,0.45));
+}
+
+/* ── Board controls ── */
+.board-controls { display: flex; gap: 0.5rem; }
+.btn-ctrl {
+  flex: 1; padding: 0.5rem 0.75rem;
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 6px;
+  color: var(--text-muted); font-size: 0.85rem; font-weight: 600;
+  cursor: pointer; text-decoration: none; text-align: center;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-ctrl:hover { border-color: var(--accent); color: var(--text); }
+.btn-ctrl:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-home-ctrl { display: block; }
+
+/* ════════════════════════════════════
+   SIDE PANEL
+════════════════════════════════════ */
+.side-panel {
+  flex: 1; display: flex; flex-direction: column; gap: 0.75rem;
+  min-width: 0; overflow: hidden;
+}
+.panel-label {
+  font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 0.5rem;
+}
+
+.move-list-card {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 0.75rem 0.9rem;
+  overflow-y: auto; max-height: 200px;
+}
+.move-list {
+  display: flex; flex-direction: column; gap: 0.1rem;
+  font-size: 0.88rem; font-family: 'Consolas', 'Courier New', monospace;
+}
+.move-row { display: flex; gap: 0.5rem; align-items: baseline; }
+.move-num   { color: var(--text-muted); min-width: 1.8rem; }
+.move-white { color: var(--text);       min-width: 3.5rem; }
+.move-black { color: var(--text-muted); min-width: 3.5rem; }
+.move-white.current, .move-black.current { color: var(--accent); font-weight: 700; }
+
+/* ── Comment card ── */
+.comment-card {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 0.85rem 1rem; display: flex; gap: 0.75rem; align-items: flex-start;
+  transition: border-color 0.25s, background 0.25s;
+}
+.comment-card.comment-correct  { border-color: var(--correct); }
+.comment-card.comment-wrong    { border-color: var(--wrong);   background: rgba(255,82,82,0.06); }
+.comment-card.comment-computer { border-color: var(--computer); }
+.comment-card.comment-info     { border-color: var(--border); }
+.comment-card.comment-complete { border-color: var(--accent2); background: rgba(29,233,182,0.06); }
+
+.comment-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.05rem; }
+.comment-body { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.comment-opening { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+.comment-eco {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+  color: var(--accent2); background: rgba(29,233,182,0.1);
+  border: 1px solid rgba(29,233,182,0.3); border-radius: 4px;
+  padding: 0.1rem 0.4rem; white-space: nowrap;
+}
+.comment-op-name { font-size: 0.78rem; color: var(--text-muted); font-style: italic; }
+.comment-text { font-size: 0.9rem; line-height: 1.55; color: var(--text); white-space: pre-line; }
+/* Personal note for the other half-move, shown above the note box */
+.annotation-pair {
+  font-size: 0.8rem; color: var(--accent); font-style: italic;
+  line-height: 1.4; white-space: pre-line;
+}
+/* Saved personal note shown under a move in the opening editor */
+.mer-note {
+  font-size: 0.78rem; color: var(--accent); line-height: 1.4;
+  margin-top: 0.2rem; padding-left: 0.1rem; white-space: pre-line;
+}
+.mer-note b { font-weight: 600; }
+
+.comment-line + .comment-line { margin-top: 0.45rem; }
+.comment-line-san {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-weight: 700; color: var(--accent); margin-right: 0.5rem;
+}
+
+/* ── Edit book move ── */
+.edit-section {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden;
+}
+.btn-edit-toggle {
+  width: 100%; padding: 0.55rem 0.9rem;
+  background: transparent; border: none;
+  color: var(--text-muted); font-size: 0.85rem; font-weight: 600;
+  cursor: pointer; text-align: left; transition: color 0.2s, background 0.2s;
+}
+.btn-edit-toggle:hover { color: var(--accent); background: rgba(56,182,255,0.05); }
+.edit-form { padding: 0 0.9rem 0.9rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.edit-move-label {
+  font-size: 0.78rem; color: var(--accent2); font-weight: 600;
+  padding-top: 0.2rem; padding-bottom: 0.1rem;
+}
+.edit-field { display: flex; flex-direction: column; gap: 0.2rem; }
+.edit-label { font-size: 0.73rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+.edit-input, .edit-textarea {
+  background: var(--bg3); border: 1px solid var(--border); border-radius: 5px;
+  color: var(--text); font-size: 0.85rem; padding: 0.4rem 0.6rem;
+  font-family: inherit; resize: vertical; outline: none; transition: border-color 0.2s;
+}
+.edit-input:focus, .edit-textarea:focus { border-color: var(--accent); }
+.edit-actions { display: flex; gap: 0.5rem; }
+.btn-save-edit, .btn-cancel-edit {
+  flex: 1; padding: 0.4rem 0.6rem; border-radius: 5px;
+  font-size: 0.83rem; font-weight: 600; cursor: pointer; border: 1px solid;
+  transition: opacity 0.15s;
+}
+.btn-save-edit   { background: rgba(29,233,182,0.15); border-color: var(--accent2); color: var(--accent2); }
+.btn-cancel-edit { background: transparent; border-color: var(--border); color: var(--text-muted); }
+.btn-save-edit:hover, .btn-cancel-edit:hover { opacity: 0.75; }
+
+/* ── Personal annotations ── */
+.annotation-section {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 0.75rem 0.9rem; display: flex; flex-direction: column; gap: 0.45rem;
+}
+.annotation-move-label { font-size: 0.72rem; color: var(--accent); font-style: italic; font-weight: normal; }
+.annotation-input {
+  background: var(--bg3); border: 1px solid var(--border); border-radius: 5px;
+  color: var(--text); font-size: 0.85rem; padding: 0.4rem 0.6rem;
+  font-family: inherit; resize: vertical; outline: none; transition: border-color 0.2s;
+}
+.annotation-input:focus { border-color: var(--accent); }
+.annotation-input:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-save-annotation {
+  align-self: flex-end; padding: 0.35rem 0.9rem; border-radius: 5px;
+  background: rgba(56,182,255,0.12); border: 1px solid var(--accent);
+  color: var(--accent); font-size: 0.82rem; font-weight: 600;
+  cursor: pointer; transition: opacity 0.15s;
+}
+.btn-save-annotation:hover { opacity: 0.75; }
+
+/* ── Annotation rows in move list ── */
+.move-annotation {
+  font-size: 0.78rem; color: var(--accent); font-style: italic;
+  padding: 0.1rem 0.3rem 0.2rem 2rem; line-height: 1.4;
+}
+.annotated { text-decoration: underline dotted; cursor: help; }
+
+/* ── Progress bar ── */
+.progress-bar-wrap {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 0.6rem 0.9rem;
+}
+.progress-bar {
+  height: 6px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 3px; transition: width 0.3s ease; margin-bottom: 0.35rem;
+}
+.progress-label { font-size: 0.78rem; color: var(--text-muted); }
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  .game-layout { flex-direction: column; overflow: auto; }
+  .game-body   { height: auto; overflow: auto; }
+  .move-list-card { max-height: 120px; }
+}
+
+/* ════════════════════════════════════
+   OPENING LIBRARY (editor list page)
+════════════════════════════════════ */
+.editor-toolbar {
+  display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;
+}
+.btn-add-opening {
+  padding: 0.45rem 1.1rem; border-radius: 6px;
+  background: rgba(29,233,182,0.15); border: 1px solid var(--accent2);
+  color: var(--accent2); font-size: 0.9rem; font-weight: 700;
+  text-decoration: none; transition: opacity 0.15s;
+}
+.btn-add-opening:hover { opacity: 0.75; }
+
+/* Sort toolbar on library page */
+.sort-toolbar {
+  display: flex; align-items: center; gap: 0.5rem;
+  margin-bottom: 1.25rem; flex-wrap: wrap;
+}
+.sort-label { font-size: 0.82rem; color: var(--text-muted); white-space: nowrap; }
+.btn-sort {
+  padding: 0.28rem 0.7rem; border-radius: 5px;
+  border: 1px solid var(--border); background: var(--bg3);
+  color: var(--text-muted); font-size: 0.8rem; font-weight: 600;
+  cursor: pointer; transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.btn-sort:hover { border-color: var(--accent); color: var(--text); }
+.btn-sort.active {
+  border-color: var(--accent); color: var(--accent);
+  background: rgba(56,182,255,0.08);
+}
+
+.btn-edit-lib {
+  display: inline-block; margin-top: 0.75rem;
+  padding: 0.35rem 0.9rem; border-radius: 6px;
+  background: var(--bg3); border: 1px solid var(--border);
+  color: var(--text-muted); font-size: 0.82rem; text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-edit-lib:hover { border-color: var(--accent); color: var(--text); }
+
+.lib-table {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; margin-bottom: 0.5rem;
+}
+.lib-header, .lib-row {
+  display: grid;
+  grid-template-columns: 54px 1fr 64px 132px;
+  align-items: center;
+  gap: 0.5rem; padding: 0.5rem 0.85rem;
+}
+.lib-header {
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+.lib-row {
+  border-bottom: 1px solid rgba(31,58,90,0.5);
+  transition: background 0.15s;
+}
+.lib-row:last-child { border-bottom: none; }
+.lib-row:hover { background: rgba(56,182,255,0.04); }
+.lib-eco   { font-size: 0.7rem; color: var(--accent2); font-weight: 700; }
+.lib-name  { font-size: 0.88rem; color: var(--text); }
+.lib-moves { font-size: 0.78rem; color: var(--text-muted); text-align: center; }
+.lib-actions { display: flex; gap: 0.35rem; justify-content: flex-end; }
+
+.btn-lib {
+  padding: 0.28rem 0.55rem; border-radius: 5px; font-size: 0.85rem;
+  cursor: pointer; border: 1px solid var(--border); background: var(--bg3);
+  color: var(--text-muted); text-decoration: none; line-height: 1;
+  transition: border-color 0.15s, color 0.15s;
+}
+.btn-lib:hover { border-color: var(--accent); color: var(--text); }
+.btn-lib-play:hover   { border-color: var(--accent2); color: var(--accent2); }
+.btn-lib-delete:hover { border-color: var(--wrong); color: var(--wrong); }
+
+/* ════════════════════════════════════
+   OPENING EDITOR (individual editor)
+════════════════════════════════════ */
+.editor-layout {
+  display: flex; gap: 1.5rem; padding: 1.25rem;
+  flex: 1; overflow: hidden; align-items: flex-start;
+}
+
+.editor-board-col {
+  display: flex; flex-direction: column; gap: 0.9rem; flex-shrink: 0;
+}
+
+.editor-right-col {
+  flex: 1; display: flex; flex-direction: column; gap: 0.9rem;
+  overflow-y: auto; max-height: calc(100vh - 72px);
+}
+
+/* Pending move confirmation card */
+.pending-area {
+  background: var(--bg2); border: 1px solid var(--accent2); border-radius: var(--radius);
+  padding: 0.85rem 0.95rem; display: flex; flex-direction: column; gap: 0.55rem;
+}
+.pending-header {
+  display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.2rem;
+}
+.pending-san {
+  font-size: 1.05rem; font-weight: 700; color: var(--accent2);
+  font-family: 'Consolas', 'Courier New', monospace;
+}
+.pending-lbl { font-size: 0.82rem; color: var(--text-muted); }
+
+/* Metadata card */
+.meta-card {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 0.85rem 0.95rem;
+}
+.meta-grid {
+  display: grid; grid-template-columns: 90px 1fr; gap: 0.45rem 0.75rem;
+  align-items: center; margin-top: 0.5rem;
+}
+.meta-grid label { justify-self: end; }
+.eco-inp { max-width: 90px; }
+
+/* Move sequence card */
+.moves-card {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 0.85rem 0.95rem;
+}
+.move-count-badge {
+  font-size: 0.72rem; color: var(--accent2); background: rgba(29,233,182,0.1);
+  border: 1px solid rgba(29,233,182,0.25); border-radius: 4px;
+  padding: 0.08rem 0.45rem; font-weight: 700; letter-spacing: 0.04em;
+}
+.empty-moves {
+  font-size: 0.85rem; color: var(--text-muted); font-style: italic;
+  padding: 0.6rem 0; text-align: center;
+}
+
+/* Individual move edit rows */
+.mer {
+  border-bottom: 1px solid rgba(31,58,90,0.5);
+  padding: 0.45rem 0.1rem; cursor: pointer;
+  transition: background 0.12s;
+}
+.mer:last-child { border-bottom: none; }
+.mer:not(.active-edit):hover { background: rgba(56,182,255,0.05); }
+.mer.active-edit { cursor: default; padding-bottom: 0.75rem; }
+.mer.mer-last .mer-san { color: var(--accent2); }
+
+.mer-head {
+  display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+}
+.mer-san {
+  font-size: 0.9rem; font-weight: 700; color: var(--text);
+  font-family: 'Consolas', 'Courier New', monospace;
+}
+.mer-side {
+  font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em;
+}
+.mer-last-badge {
+  font-size: 0.65rem; background: rgba(29,233,182,0.1);
+  border: 1px solid rgba(29,233,182,0.3); border-radius: 3px;
+  color: var(--accent2); padding: 0.05rem 0.35rem; letter-spacing: 0.04em;
+}
+.mer-edit-hint {
+  margin-left: auto; font-size: 0.68rem; color: var(--text-muted);
+  opacity: 0; transition: opacity 0.15s;
+}
+.mer:hover .mer-edit-hint { opacity: 0.7; }
+.mer.active-edit .mer-edit-hint { display: none; }
+
+.mer-preview {
+  font-size: 0.78rem; color: var(--text-muted); margin-top: 0.15rem;
+  line-height: 1.4; padding-left: 0.1rem;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+@media (max-width: 760px) {
+  .editor-layout { flex-direction: column; overflow: auto; }
+  .editor-right-col { max-height: none; }
+  .meta-grid { grid-template-columns: 1fr; }
+  .meta-grid label { justify-self: start; }
+}
+
+/* ════════════════════════════════════
+   EDITOR LAYOUT FIX
+   The board column is sticky so it stays on-screen
+   while the right column (pending area, metadata,
+   moves) scrolls normally inside a non-clipped body.
+════════════════════════════════════ */
+body.editor-body.game-body {
+  height: auto;
+  min-height: 100vh;
+  overflow-y: auto;
+}
+body.editor-body .editor-layout {
+  overflow: visible;
+  align-items: flex-start;
+}
+body.editor-body .editor-board-col {
+  position: sticky;
+  top: 72px;           /* stay just below the fixed header */
+  align-self: flex-start;
+}
+body.editor-body .editor-right-col {
+  max-height: none;
+  overflow-y: visible;
+}
+
+/* ════════════════════════════════════
+   BRANCH SELECTOR MODAL (game page)
+   Full-screen overlay shown when the game
+   reaches a move that has defined branches.
+════════════════════════════════════ */
+.branch-modal {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.65);
+  display: none; align-items: center; justify-content: center;
+}
+.branch-modal-box {
+  background: var(--bg2); border: 1px solid var(--accent);
+  border-radius: var(--radius); padding: 1.25rem 1.5rem;
+  max-width: 380px; width: 90%;
+  display: flex; flex-direction: column; gap: 0.75rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+.branch-modal-title {
+  font-size: 1rem; font-weight: 700; color: var(--text);
+  letter-spacing: 0.02em;
+}
+.branch-modal-sub { font-size: 0.83rem; color: var(--text-muted); }
+
+.branch-opts { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.btn-branch-opt {
+  padding: 0.6rem 0.85rem; border-radius: 6px;
+  background: var(--bg3); border: 1px solid var(--border);
+  color: var(--text); cursor: pointer; text-align: left;
+  display: flex; align-items: center; gap: 0.6rem;
+  width: 100%; transition: border-color 0.15s, background 0.15s;
+}
+.btn-branch-opt:hover { border-color: var(--accent); background: rgba(56,182,255,0.07); }
+.btn-branch-opt.main-line { border-color: rgba(29,233,182,0.35); }
+.btn-branch-opt.main-line:hover { border-color: var(--accent2); background: rgba(29,233,182,0.07); }
+
+.bopt-label { flex: 1; font-size: 0.86rem; }
+.bopt-san {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-weight: 700; font-size: 0.95rem; color: var(--accent);
+}
+.btn-branch-opt.main-line .bopt-san { color: var(--accent2); }
+
+/* ════════════════════════════════════
+   BRANCH EDITOR (opening_editor page)
+   Banner shown while editing a branch.
+════════════════════════════════════ */
+.branch-edit-banner {
+  background: rgba(56,182,255,0.07); border: 1px solid rgba(56,182,255,0.4);
+  border-radius: var(--radius); padding: 0.85rem 0.95rem;
+  display: flex; flex-direction: column; gap: 0.55rem;
+}
+.branch-edit-banner .panel-label { color: var(--accent); }
+.branch-banner-info { font-size: 0.82rem; color: var(--text-muted); }
+
+.branch-moves-preview {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 5px; padding: 0.4rem 0.6rem;
+  font-size: 0.82rem; color: var(--text-muted);
+  font-family: 'Consolas', 'Courier New', monospace;
+  min-height: 2.2rem; line-height: 1.5;
+}
+
+/* Branch chips shown under each move row that has branches */
+.mer-branches { display: flex; flex-wrap: wrap; gap: 0.3rem; padding: 0.25rem 0 0.1rem 0; }
+
+.branch-chip {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: 0.7rem; color: var(--accent);
+  background: rgba(56,182,255,0.07); border: 1px solid rgba(56,182,255,0.22);
+  border-radius: 4px; padding: 0.12rem 0.5rem;
+}
+.branch-chip-san {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-weight: 700; color: var(--accent2);
+}
+.branch-chip-del {
+  background: none; border: none; padding: 0; line-height: 1;
+  color: var(--wrong); cursor: pointer; font-size: 0.72rem;
+  opacity: 0.55; transition: opacity 0.15s;
+}
+.branch-chip-del:hover { opacity: 1; }
+
+/* "⑂ Branch" button that appears in each move-row header on hover */
+.btn-add-branch {
+  margin-left: auto; font-size: 0.68rem; padding: 0.12rem 0.45rem;
+  border-radius: 4px; border: 1px solid rgba(56,182,255,0.2);
+  background: rgba(56,182,255,0.06); color: var(--accent);
+  cursor: pointer; white-space: nowrap;
+  opacity: 0; transition: opacity 0.15s, background 0.15s;
+}
+.mer:hover .btn-add-branch { opacity: 1; }
+.mer.active-edit .btn-add-branch { display: none; }
+.btn-add-branch:hover { background: rgba(56,182,255,0.16); border-color: var(--accent); }
+
+/* ════════════════════════════════════
+   MOVE NAVIGATION (preview mode)
+   Clicking a move shows its position
+   on the board without editing it.
+════════════════════════════════════ */
+
+/* Highlighted row for the currently-previewed move */
+.mer.mer-viewing {
+  background: rgba(56,182,255,0.07);
+  border-left: 2px solid var(--accent);
+  padding-left: calc(0.1rem - 2px);
+}
+.mer.mer-viewing .mer-san { color: var(--accent); }
+
+/* "▶ End" button (shown in board-controls during preview) */
+/* shares .btn-ctrl styles — no extra rules needed */
+
+/* Subtitle line below board controls during preview */
+.board-preview-label {
+  font-size: 0.72rem; color: var(--accent); font-style: italic;
+  text-align: center; padding: 0.1rem 0;
+  line-height: 1.4; min-height: 1.1rem;
+}
+
+/* "✎ Edit" button in each move-row header */
+.btn-edit-move {
+  font-size: 0.68rem; padding: 0.12rem 0.45rem; border-radius: 4px;
+  border: 1px solid var(--border); background: var(--bg3);
+  color: var(--text-muted); cursor: pointer;
+  opacity: 0; transition: opacity 0.15s;
+}
+.mer:hover .btn-edit-move { opacity: 1; }
+.mer.active-edit .btn-edit-move { display: none; }
+.btn-edit-move:hover { border-color: var(--accent2); color: var(--accent2); }
+
+/* ════════════════════════════════════
+   BRANCH RENAME
+   Inline rename form that replaces
+   a branch chip when the ✎ is clicked.
+════════════════════════════════════ */
+.branch-rename-row {
+  display: inline-flex; align-items: center; gap: 0.25rem;
+  background: rgba(56,182,255,0.08); border: 1px solid rgba(56,182,255,0.38);
+  border-radius: 4px; padding: 0.08rem 0.4rem; margin-top: 0.1rem;
+}
+.branch-rename-inp {
+  background: transparent; border: none; outline: none;
+  color: var(--text); font-size: 0.72rem; font-family: inherit;
+  min-width: 100px; max-width: 220px;
+}
+.branch-rename-btn {
+  background: none; border: none; cursor: pointer; padding: 0 0.05rem;
+  font-size: 0.72rem; line-height: 1; transition: opacity 0.15s;
+}
+.branch-rename-btn.save  { color: var(--accent2); }
+.branch-rename-btn.cancel { color: var(--wrong); opacity: 0.6; }
+.branch-rename-btn:hover  { opacity: 1; }
+
+/* Pencil rename icon inside a branch chip */
+.branch-chip-ren {
+  background: none; border: none; cursor: pointer; padding: 0;
+  font-size: 0.7rem; color: var(--text-muted); line-height: 1;
+  opacity: 0.45; transition: opacity 0.15s, color 0.15s;
+}
+.branch-chip-ren:hover { opacity: 1; color: var(--accent); }
+
+/* "✏ Moves" edit-moves button inside a branch chip */
+.branch-chip-edit {
+  background: none; border: 1px solid rgba(56,182,255,0.2);
+  border-radius: 3px; cursor: pointer; padding: 0 0.35rem;
+  font-size: 0.68rem; color: var(--accent);
+  opacity: 0.6; transition: opacity 0.15s, border-color 0.15s;
+  line-height: 1.5;
+}
+.branch-chip-edit:hover { opacity: 1; border-color: var(--accent); }
+
+/* ════════════════════════════════════
+   BRANCH MOVE LIST
+   Shown inside the branch banner while
+   editing a branch (replaces old text preview).
+════════════════════════════════════ */
+.branch-movelist-header {
+  display: flex; align-items: center; gap: 0.5rem;
+  margin: 0.35rem 0 0.15rem;
+}
+.branch-move-list {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 5px; max-height: 220px; overflow-y: auto;
+  padding: 0.2rem 0.4rem;
+}
+
+/* Individual branch-move rows */
+.bmer {
+  border-bottom: 1px solid rgba(31,58,90,0.4);
+  padding: 0.35rem 0.1rem; cursor: pointer;
+  transition: background 0.12s;
+}
+.bmer:last-child { border-bottom: none; }
+.bmer:not(.bmer-active-edit):hover { background: rgba(56,182,255,0.05); }
+.bmer.bmer-active-edit { cursor: default; padding-bottom: 0.6rem; }
+.bmer.bmer-last .bmer-san { color: var(--accent2); }
+
+.bmer.bmer-viewing {
+  background: rgba(56,182,255,0.07);
+  border-left: 2px solid var(--accent);
+  padding-left: calc(0.1rem - 2px);
+}
+.bmer.bmer-viewing .bmer-san { color: var(--accent); }
+
+.bmer-head { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.bmer-san {
+  font-size: 0.88rem; font-weight: 700; color: var(--text);
+  font-family: 'Consolas', 'Courier New', monospace;
+}
+.bmer-preview {
+  font-size: 0.75rem; color: var(--text-muted); margin-top: 0.1rem;
+  line-height: 1.4; padding-left: 0.1rem;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.bmer-no-moves {
+  font-size: 0.82rem; color: var(--text-muted); font-style: italic;
+  text-align: center; padding: 0.5rem 0;
+}
+
+/* "✎ Edit" button inside branch-move rows */
+.btn-edit-bmove {
+  font-size: 0.65rem; padding: 0.1rem 0.4rem; border-radius: 4px;
+  border: 1px solid var(--border); background: var(--bg3);
+  color: var(--text-muted); cursor: pointer; margin-left: auto;
+  opacity: 0; transition: opacity 0.15s;
+}
+.bmer:hover .btn-edit-bmove { opacity: 1; }
+.bmer.bmer-active-edit .btn-edit-bmove { display: none; }
+.btn-edit-bmove:hover { border-color: var(--accent2); color: var(--accent2); }
+
+/* "⑂ Branch" button inside branch-move rows */
+.btn-add-subbranch {
+  font-size: 0.65rem; padding: 0.1rem 0.4rem; border-radius: 4px;
+  border: 1px solid rgba(56,182,255,0.2);
+  background: rgba(56,182,255,0.06); color: var(--accent);
+  cursor: pointer; white-space: nowrap;
+  opacity: 0; transition: opacity 0.15s;
+}
+.bmer:hover .btn-add-subbranch { opacity: 1; }
+.bmer.bmer-active-edit .btn-add-subbranch { display: none; }
+.btn-add-subbranch:hover { background: rgba(56,182,255,0.16); border-color: var(--accent); }
+
+/* ════════════════════════════════════════════════════════════
+   NEW IN THE MOBILE VERSION
+   Progress badges, backup panel, library tags (all screen sizes)
+════════════════════════════════════════════════════════════ */
+.card-progress {
+  font-size: 0.75rem; color: var(--accent2); font-weight: 600;
+}
+
+.backup-panel {
+  margin-top: 2.5rem; padding: 1rem 1.1rem;
+  background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+  display: flex; flex-direction: column; gap: 0.6rem;
+}
+.backup-title { font-size: 0.95rem; font-weight: 700; color: var(--text); }
+.backup-text  { font-size: 0.83rem; color: var(--text-muted); line-height: 1.5; }
+.backup-stats { font-size: 0.8rem; color: var(--text-muted); }
+.backup-stats.backup-warn { color: #ffb74d; }
+.backup-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.backup-actions .btn-ctrl { flex: 1 1 160px; }
+.backup-msg { font-size: 0.82rem; color: var(--accent2); min-height: 1.1em; }
+
+.lib-mode-note {
+  font-size: 0.82rem; color: var(--text-muted); line-height: 1.5;
+  background: rgba(56,182,255,0.06); border: 1px solid rgba(56,182,255,0.25);
+  border-radius: var(--radius); padding: 0.55rem 0.8rem; margin-bottom: 1rem;
+}
+.lib-tag {
+  margin-left: 0.5rem; padding: 0.05rem 0.4rem; border-radius: 4px;
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--accent2); border: 1px solid rgba(29,233,182,0.3); background: rgba(29,233,182,0.08);
+}
+.lib-tag-edited { color: var(--accent); border-color: rgba(56,182,255,0.3); background: rgba(56,182,255,0.08); }
+
+/* Touch: no 300 ms tap delay, no grey tap flash, no text selection on the board */
+a, button, .sq, .btn-branch-opt { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.chessboard { -webkit-user-select: none; user-select: none; }
+
+/* Devices without hover (phones, tablets): hover-only buttons must always be visible */
+@media (hover: none) {
+  .btn-edit-move, .btn-add-branch, .btn-edit-bmove, .btn-add-subbranch { opacity: 1; }
+  .mer-edit-hint { display: none; }
+  .branch-chip-ren, .branch-chip-edit, .branch-chip-del { opacity: 1; }
+}
+
+/* ════════════════════════════════════════════════════════════
+   PHONE — portrait / narrow screens
+   The board is sized from the screen width so it always fits:
+   8 squares + frame (≈28px) + page padding (16px) + 4px slack.
+════════════════════════════════════════════════════════════ */
+@media (max-width: 700px) {
+  :root { --sq: min(62px, calc((100vw - 48px) / 8)); }
+
+  body { padding-bottom: env(safe-area-inset-bottom); }
+  .main-content { padding: 1rem 0.75rem 2rem; }
+  .page-header  { padding: 1.4rem 1rem 1.1rem; }
+  .logo-text    { font-size: 1.45rem; }
+  .logo-icon    { font-size: 1.9rem; }
+
+  /* ── Game page ── */
+  .game-body { height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; }
+  .game-header { padding: 0.45rem 0.7rem; gap: 0.5rem; }
+  .game-opening-name { font-size: 0.95rem; }
+  .game-eco { display: none; }
+  .game-color-badge { padding: 0.2rem 0.55rem; font-size: 0.74rem; }
+
+  .game-layout { flex-direction: column; align-items: stretch; gap: 0.6rem; padding: 0.5rem; overflow: visible; }
+  .board-column { width: 100%; align-items: center; gap: 0.5rem; }
+  .board-frame  { padding: 6px 8px 6px 6px; }
+  .rank-labels-col { width: 12px; margin-right: 2px; }
+  .coord-rank, .coord-file { font-size: 9px; }
+  .file-labels-row { margin-top: 2px; }
+
+  .board-controls { width: 100%; }
+  .btn-ctrl { min-height: 44px; font-size: 0.92rem; display: flex; align-items: center; justify-content: center; }
+
+  .side-panel { flex: none; overflow: visible; gap: 0.6rem; }
+  .comment-card      { order: 1; }
+  .progress-bar-wrap { order: 2; }
+  .move-list-card    { order: 3; max-height: 150px; }
+  .annotation-section { order: 4; }
+  .edit-section      { order: 5; }
+
+  .edit-input, .edit-textarea, .annotation-input { font-size: 16px; }
+  .btn-edit-toggle, .btn-save-annotation, .btn-save-edit, .btn-cancel-edit { min-height: 44px; }
+  .btn-color { padding: 0.7rem 0.5rem; }
+
+  .branch-modal-box { width: 92%; }
+  .btn-branch-opt   { min-height: 48px; }
+
+  /* ── Library list: name on top, actions underneath ── */
+  .lib-header { display: none; }
+  .lib-row {
+    grid-template-columns: 54px 1fr auto;
+    grid-template-areas: "name name moves" "eco actions actions";
+    row-gap: 0.4rem; padding: 0.6rem 0.7rem;
+  }
+  .lib-name    { grid-area: name; }
+  .lib-moves   { grid-area: moves; }
+  .lib-eco     { grid-area: eco; }
+  .lib-actions { grid-area: actions; justify-self: end; }
+  .btn-lib     { min-width: 44px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem; }
+
+  /* ── Opening editor: single column, board not sticky ── */
+  body.editor-body .editor-board-col { position: static; align-self: center; width: 100%; align-items: center; }
+  body.editor-body .editor-layout { padding: 0.5rem; gap: 0.6rem; align-items: stretch; }
+  body.editor-body .editor-right-col { width: 100%; min-width: 0; }
+  .meta-grid { grid-template-columns: 1fr; }
+  .meta-grid label { justify-self: start; }
+  .eco-inp { max-width: none; }
+  .backup-actions .btn-ctrl { flex-basis: 100%; }
+}
+
+/* ════════════════════════════════════════════════════════════
+   PHONE — landscape: board left, controls beside it, panel right
+════════════════════════════════════════════════════════════ */
+@media (orientation: landscape) and (max-height: 520px) {
+  :root { --sq: min(62px, calc((100dvh - 96px) / 8)); }
+
+  .game-header { padding: 0.3rem 0.7rem; }
+  .game-layout { flex-direction: row; align-items: flex-start; gap: 0.6rem; padding: 0.4rem; overflow: visible; }
+  .board-column { flex-direction: row; align-items: flex-start; width: auto; gap: 0.5rem; }
+  .board-controls { flex-direction: column; width: 84px; }
+  .board-frame { padding: 6px 8px 6px 6px; }
+  .rank-labels-col { width: 12px; margin-right: 2px; }
+  .coord-rank, .coord-file { font-size: 9px; }
+  .side-panel { max-height: calc(100dvh - 60px); overflow-y: auto; min-width: 0; }
+  .side-panel > * { flex-shrink: 0; }
+  .comment-card       { order: 1; }
+  .progress-bar-wrap  { order: 2; }
+  .move-list-card     { order: 3; max-height: 110px; }
+  .annotation-section { order: 4; }
+  .edit-section       { order: 5; }
+  .btn-ctrl { min-height: 40px; font-size: 0.85rem; }
+}
+
+/* Backup section: a collapsed bar near the top of the home and library pages */
+.backup-details {
+  margin-bottom: 1rem; background: var(--bg2);
+  border: 1px solid var(--border); border-radius: var(--radius);
+}
+.backup-details summary {
+  cursor: pointer; padding: 0.7rem 1rem; font-size: 0.9rem; font-weight: 700;
+  color: var(--text); min-height: 44px; display: flex; align-items: center;
+}
+.backup-details summary.backup-warn { color: #ffb74d; }
+.backup-details .backup-panel { margin-top: 0; border: none; border-top: 1px solid var(--border); border-radius: 0 0 var(--radius) var(--radius); }
+.backup-origin { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+.backup-origin b { color: var(--accent); word-break: break-all; }

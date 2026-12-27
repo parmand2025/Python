@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1b2a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Opening Library — Chess Opening Trainer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">&#9820;</span>
+        <span class="logo-text">Opening Library</span>
+      </div>
+      <p class="subtitle">Add, edit, and manage your opening repertoire</p>
+    </div>
+  </div>
+
+  <main class="main-content">
+    <div class="editor-toolbar">
+      <a class="btn-nav" href="index.html">&#8592; Back to Trainer</a>
+      <a class="btn-add-opening" href="edit.html?id=new">+ New Opening</a>
+    </div>
+
+    <details class="backup-details" id="backup-details">
+      <summary>💾 Backup &amp; restore</summary>
+      <div id="backup-panel"></div>
+    </details>
+
+    <div id="lib-mode-note" class="lib-mode-note" style="display:none"></div>
+
+    <div class="sort-toolbar">
+      <span class="sort-label">Sort by:</span>
+      <button class="btn-sort active" id="sort-btn-alpha"
+              onclick="sortLibrary('alpha')">A&#8211;Z Name</button>
+      <button class="btn-sort" id="sort-btn-moves-asc"
+              onclick="sortLibrary('moves-asc')"># Moves &#8593;</button>
+      <button class="btn-sort" id="sort-btn-moves-desc"
+              onclick="sortLibrary('moves-desc')"># Moves &#8595;</button>
+    </div>
+
+    <div id="library-container"><div class="no-results">Loading&hellip;</div></div>
+
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/backup.js"></script>
+  <script src="js/library.js"></script>
+</body>
+</html>
