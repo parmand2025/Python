@@ -50,6 +50,28 @@ function renderLibrary() {
   for (const [cat, ops] of categories) html += section(cat, ops, false);
   document.getElementById('library-container').innerHTML = html;
   sortLibrary(currentSort);
+  filterLibrary();
+}
+
+/** Show only openings matching the search box. Recent is hidden while searching. */
+function filterLibrary() {
+  const q = document.getElementById('lib-search').value.trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll('#library-container .category-section').forEach(section => {
+    const recent = !!section.querySelector('.lib-recent');
+    const cat    = section.querySelector('.category-title').textContent.toLowerCase();
+    let any = false;
+    section.querySelectorAll('.lib-row').forEach(row => {
+      const text = (row.querySelector('.lib-eco').textContent + ' ' +
+                    row.querySelector('.lib-name').textContent + ' ' + cat).toLowerCase();
+      const match = !q || (!recent && text.includes(q));
+      row.style.display = match ? '' : 'none';
+      if (match) any = true;
+    });
+    section.style.display = any ? '' : 'none';
+    if (any) shown++;
+  });
+  document.getElementById('lib-no-results').style.display = q && !shown ? '' : 'none';
 }
 
 function sortLibrary(mode) {
@@ -106,6 +128,7 @@ Store.ready.then(() => {
       'Make your main edits on the PC, then publish or import a backup to bring them over.';
   }
   renderLibrary();
+  document.getElementById('lib-search').addEventListener('input', filterLibrary);
   document.getElementById('library-container').addEventListener('click', onRowAction);
   Backup.renderPanel(document.getElementById('backup-panel'));
 }).catch(err => {
