@@ -5325,5 +5325,43 @@
         "wrong_hint": "8...cxd4 is the thematic counter — Black tries to trade the gambit pawn and undermine White's Stonewall center."
       }
     ]
+  },
+  {
+    "id": "junk2",
+    "name": "Junk2",
+    "eco": "",
+    "category": "Other",
+    "description": "",
+    "moves": [
+      {
+        "san": "d4",
+        "comment": "",
+        "wrong_hint": "The correct move is d4."
+      },
+      {
+        "san": "c5",
+        "comment": "",
+        "wrong_hint": "The correct move is c5."
+      }
+    ]
+  },
+  {
+    "id": "junk3",
+    "name": "junk3",
+    "eco": "",
+    "category": "Other",
+    "description": "",
+    "moves": [
+      {
+        "san": "b4",
+        "comment": "",
+        "wrong_hint": "The correct move is b4."
+      },
+      {
+        "san": "b5",
+        "comment": "",
+        "wrong_hint": "The correct move is b5."
+      }
+    ]
   }
 ]

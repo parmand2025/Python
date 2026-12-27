@@ -124,6 +124,34 @@ const Store = (() => {
     library = await fetchJson('api/openings', { cache: 'no-store' });
   }
 
+  // ── library import ─────────────────────────────────────────────────────────
+  function stable(v) {                       // compare ignoring key order
+    if (Array.isArray(v)) return '[' + v.map(stable).join(',') + ']';
+    if (v && typeof v === 'object') {
+      return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + stable(v[k])).join(',') + '}';
+    }
+    return JSON.stringify(v);
+  }
+  const content = o => stable([o.eco || '', o.category || '', o.description || '', o.moves]);
+
+  /** Current library plus what is new or different in `incoming`. */
+  function mergeLibraries(current, incoming) {
+    const merged = current.slice(), copies = [];
+    let added = 0;
+    for (const o of incoming) {
+      const mine = merged.find(x => x.id === o.id);
+      if (!mine) { merged.push(clone(o)); added++; continue; }
+      const have = merged.some(x => (x.id === o.id || x.id.startsWith(o.id + '_import')) &&
+                                    content(x) === content(o));
+      if (have) continue;
+      let id = o.id + '_import', n = 2;
+      while (merged.some(x => x.id === id)) id = o.id + '_import' + n++;
+      merged.push(Object.assign(clone(o), { id, name: o.name + ' (imported)' }));
+      copies.push([o.id, id]);
+    }
+    return { merged, added, copies };
+  }
+
   // ── public API ─────────────────────────────────────────────────────────────
   const ready = init();
 
@@ -254,6 +282,25 @@ const Store = (() => {
       overlay = { edited: (o && o.edited) || {}, added: (o && o.added) || {},
                   deleted: (o && o.deleted) || [] };
       saveOverlay(); rebuildLibrary();
+    },
+
+    /**
+     * Import a library from a backup, in either mode. `how` is 'merge' or 'replace'.
+     */
+    async importLibrary(openings, how) {
+      const valid = Array.isArray(openings) && openings.length &&
+        openings.every(o => o && o.id && o.name && Array.isArray(o.moves));
+      if (!valid) throw new Error('The backup has no usable opening library.');
+      const result = how === 'replace'
+        ? { merged: openings, added: 0, copies: [] }
+        : mergeLibraries(library, openings);
+      if (mode === 'server') {
+        await api('PUT', 'api/library', result.merged);
+        await reloadServerLibrary();
+      } else {
+        this.replaceLibrary(result.merged);
+      }
+      return result;
     },
 
     /**

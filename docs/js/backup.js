@@ -61,34 +61,105 @@ const Backup = (() => {
     return data;
   }
 
-  /** Apply a parsed backup. Returns a human-readable summary. */
-  function applyBackup(data) {
-    // notes / progress: replace what is on this device, but only the parts the file contains
-    if (data.notes) {
-      for (const k of Object.keys(collectNotes())) localStorage.removeItem(NOTE_PREFIX + k);
-      for (const [id, n] of Object.entries(data.notes)) {
-        localStorage.setItem(NOTE_PREFIX + id, JSON.stringify(n));
-      }
-    }
-    if (data.progress) Progress.setAll(data.progress);
-    if (data.settings) Settings.setAll(data.settings);
+  const SEP = ' | ';
 
-    let libraryMsg = 'Library left unchanged.';
-    if (Store.mode === 'local') {
-      if (Array.isArray(data.openings)) {
-        Store.replaceLibrary(data.openings);
-        libraryMsg = 'Library replaced with the backup (' + data.openings.length + ' openings).';
-      } else if (data.edits) {
-        Store.setOverlay(data.edits);
-        libraryMsg = 'Library edits restored.';
-      }
-    } else {
-      libraryMsg = 'Library not changed (running on the PC, where openings.json is the master).';
+  /** Combine two notes without repeating or losing text. */
+  function mergeText(mine, theirs) {
+    const parts = String(mine || '').split(SEP).filter(Boolean);
+    for (const p of String(theirs || '').split(SEP).filter(Boolean)) {
+      if (parts.some(x => x.startsWith(p))) continue;     // already have it
+      const i = parts.findIndex(x => p.startsWith(x));
+      if (i >= 0) parts[i] = p;                           // longer version of a note
+      else parts.push(p);                                 // different: keep both
     }
-    return 'Restored ' + noteCount(data.notes || {}) + ' notes' +
-           (data.progress ? ' and your progress' : '') + '. ' + libraryMsg;
+    return parts.join(SEP);
   }
 
+  function mergeNotes(incoming) {
+    const local = collectNotes();
+    for (const [id, theirs] of Object.entries(incoming)) {
+      const merged = Object.assign({}, local[id]);
+      for (const [key, text] of Object.entries(theirs || {})) {
+        merged[key] = mergeText(merged[key], text);
+      }
+      localStorage.setItem(NOTE_PREFIX + id, JSON.stringify(merged));
+    }
+  }
+
+  /** Keep the higher value of each count, so importing twice changes nothing. */
+  function mergeProgress(incoming) {
+    const all = Progress.getAll();
+    for (const [id, colors] of Object.entries(incoming)) {
+      all[id] = all[id] || {};
+      for (const [color, theirs] of Object.entries(colors || {})) {
+        const mine = Object.assign({}, all[id][color]);
+        for (const f of ['completed', 'perfect', 'mistakes', 'last']) {
+          mine[f] = Math.max(mine[f] || 0, theirs[f] || 0);
+        }
+        all[id][color] = mine;
+      }
+    }
+    Progress.setAll(all);
+  }
+
+  /** Apply a parsed backup. Returns a human-readable summary. */
+  async function applyBackup(data, how) {
+    const replace = how === 'replace';
+    // Library first: if it fails, nothing else has been changed.
+    let lib = null;
+    if (data.openings) lib = await Store.importLibrary(data.openings, how);
+
+    if (data.notes) {
+      if (replace) {
+        for (const k of Object.keys(collectNotes())) localStorage.removeItem(NOTE_PREFIX + k);
+      }
+      mergeNotes(data.notes);
+      // an imported copy of an opening gets that opening's notes too
+      for (const [from, to] of (lib ? lib.copies : [])) {
+        if (data.notes[from]) mergeNotes({ [to]: data.notes[from] });
+      }
+    }
+    if (data.progress) {
+      if (replace) Progress.setAll(data.progress);
+      else mergeProgress(data.progress);
+    }
+
+    let libraryMsg = 'No library in the file.';
+    if (lib) {
+      libraryMsg = replace ? 'Library replaced.'
+        : 'Library merged: ' + lib.added + ' new, ' + lib.copies.length + ' added as copies.';
+    }
+    return (replace ? 'Replaced notes' : 'Merged notes') +
+           (data.progress ? ' and progress' : '') + '. ' + libraryMsg;
+  }
+
+    /** Resolves to 'merge', 'replace' or null (cancel). */
+  function askImportChoice(when) {
+    return new Promise(resolve => {
+      const d = document.createElement('dialog');
+      const page = getComputedStyle(document.body);
+      d.style.cssText = 'max-width:320px;padding:16px;border-radius:8px';
+      d.style.background = page.backgroundColor;
+      d.style.color = page.color;
+      d.innerHTML =
+        '<form method="dialog">' +
+          '<p class="bk-question"></p>' +
+          '<p><b>Merge</b> combines openings, notes and progress. <b>Replace</b> overwrites ' +
+            'them with the file\'s version, including deletions.</p>' +
+          '<button class="btn-ctrl" value="merge">Merge</button> ' +
+          '<button class="btn-ctrl" value="replace">Replace</button> ' +
+          '<button class="btn-ctrl" value="cancel">Cancel</button>' +
+        '</form>';
+      d.querySelector('.bk-question').textContent = 'Import the backup from ' + when + '?';
+      d.addEventListener('close', () => {
+        const choice = d.returnValue;
+        d.remove();
+        resolve(choice === 'merge' || choice === 'replace' ? choice : null);
+      });
+      document.body.appendChild(d);
+      d.showModal();
+    });
+  }
   function readFile(file) {
     return new Promise((resolve, reject) => {
       const r = new FileReader();
@@ -106,14 +177,8 @@ const Backup = (() => {
       throw new Error('That file is not a Chess Opener backup.');
     }
     const when = data.exported ? new Date(data.exported).toLocaleString() : 'unknown date';
-    const msg =
-      'Restore the backup from ' + when + '?\n\n' +
-      'This REPLACES the notes' + (data.progress ? ' and practice progress' : '') +
-      ' on this device with the ones in the file' +
-      (Store.mode === 'local' ? ', and makes the opening library match the file' : '') +
-      '.\n\nTip: export a backup of the current state first if you are unsure.';
-    if (!confirm(msg)) return null;
-    return applyBackup(data);
+    const choice = await askImportChoice(when);
+    return choice ? applyBackup(data, choice) : null;
   }
 
   function lastBackupText() {

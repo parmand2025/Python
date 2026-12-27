@@ -111,6 +111,18 @@ def create_opening():
     return jsonify({"id": new_id})
 
 
+@app.route("/api/library", methods=["PUT"])
+def replace_library():
+    """Used by Import backup. save_openings() backs up the old file first."""
+    data = request.get_json(silent=True)
+    if not (isinstance(data, list) and data and all(
+            isinstance(o, dict) and o.get("id") and o.get("name")
+            and isinstance(o.get("moves"), list) for o in data)):
+        return jsonify({"error": "Not a valid opening library"}), 400
+    save_openings(data)
+    return jsonify({"ok": True})
+
+
 @app.route("/api/openings/<opening_id>", methods=["PUT"])
 def update_opening(opening_id):
     data = request.get_json(silent=True) or {}

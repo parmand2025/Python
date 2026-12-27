@@ -1,0 +1,188 @@
+/* ═══════════════════════════════════════════════════════
+   Backup & restore
+
+   Everything personal lives in this browser's localStorage:
+     • notes       (chess_ann_<openingId>)
+     • progress    (chess_opener_progress)
+     • edits       (local mode only — see store.js)
+
+   A backup file bundles all of it, plus a full snapshot of the library,
+   so nothing is lost if browser data is cleared or you switch device.
+═══════════════════════════════════════════════════════ */
+
+const Backup = (() => {
+  const NOTE_PREFIX = 'chess_ann_';
+  const LAST_KEY    = 'chess_opener_last_backup';
+
+  function collectNotes() {
+    const notes = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(NOTE_PREFIX)) {
+        try { notes[k.slice(NOTE_PREFIX.length)] = JSON.parse(localStorage.getItem(k)); }
+        catch (e) { /* skip unreadable entry */ }
+      }
+    }
+    return notes;
+  }
+
+  function noteCount(notes) {
+    return Object.values(notes).reduce((n, o) => n + Object.keys(o || {}).length, 0);
+  }
+
+  function collect() {
+    return {
+      app:      'chess_opener',
+      format:   1,
+      exported: new Date().toISOString(),
+      mode:     Store.mode,
+      notes:    collectNotes(),
+      progress: Progress.getAll(),
+      settings: Settings.getAll(),
+      edits:    Store.mode === 'local' ? Store.getOverlay() : null,
+      openings: Store.list(),
+    };
+  }
+
+  function download(filename, text) {
+    const blob = new Blob([text], { type: 'application/json' });
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  function exportBackup() {
+    const data = collect();
+    const day  = new Date().toISOString().slice(0, 10);
+    download('chess_opener_backup_' + day + '.json', JSON.stringify(data, null, 2));
+    localStorage.setItem(LAST_KEY, String(Date.now()));
+    return data;
+  }
+
+  /** Apply a parsed backup. Returns a human-readable summary. */
+  function applyBackup(data) {
+    // notes / progress: replace what is on this device, but only the parts the file contains
+    if (data.notes) {
+      for (const k of Object.keys(collectNotes())) localStorage.removeItem(NOTE_PREFIX + k);
+      for (const [id, n] of Object.entries(data.notes)) {
+        localStorage.setItem(NOTE_PREFIX + id, JSON.stringify(n));
+      }
+    }
+    if (data.progress) Progress.setAll(data.progress);
+    if (data.settings) Settings.setAll(data.settings);
+
+    let libraryMsg = 'Library left unchanged.';
+    if (Store.mode === 'local') {
+      if (Array.isArray(data.openings)) {
+        Store.replaceLibrary(data.openings);
+        libraryMsg = 'Library replaced with the backup (' + data.openings.length + ' openings).';
+      } else if (data.edits) {
+        Store.setOverlay(data.edits);
+        libraryMsg = 'Library edits restored.';
+      }
+    } else {
+      libraryMsg = 'Library not changed (running on the PC, where openings.json is the master).';
+    }
+    return 'Restored ' + noteCount(data.notes || {}) + ' notes' +
+           (data.progress ? ' and your progress' : '') + '. ' + libraryMsg;
+  }
+
+  function readFile(file) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload  = () => resolve(r.result);
+      r.onerror = () => reject(r.error);
+      r.readAsText(file);
+    });
+  }
+
+  async function importFile(file) {
+    let data;
+    try { data = JSON.parse(await readFile(file)); }
+    catch (e) { throw new Error('That file is not a valid backup (could not read it as JSON).'); }
+    if (!data || data.app !== 'chess_opener') {
+      throw new Error('That file is not a Chess Opener backup.');
+    }
+    const when = data.exported ? new Date(data.exported).toLocaleString() : 'unknown date';
+    const msg =
+      'Restore the backup from ' + when + '?\n\n' +
+      'This REPLACES the notes' + (data.progress ? ' and practice progress' : '') +
+      ' on this device with the ones in the file' +
+      (Store.mode === 'local' ? ', and makes the opening library match the file' : '') +
+      '.\n\nTip: export a backup of the current state first if you are unsure.';
+    if (!confirm(msg)) return null;
+    return applyBackup(data);
+  }
+
+  function lastBackupText() {
+    const t = Number(localStorage.getItem(LAST_KEY) || 0);
+    return t ? 'Last backup: ' + new Date(t).toLocaleString() : 'Last backup: never';
+  }
+
+  function hasUnbackedData() {
+    const t = Number(localStorage.getItem(LAST_KEY) || 0);
+    return !t && (noteCount(collectNotes()) > 0 || Progress.hasAny() || Store.hasLocalEdits());
+  }
+
+  /** Fill `container` with the backup controls. */
+  function renderPanel(container) {
+    const notes = collectNotes();
+    container.className = 'backup-panel';
+    container.innerHTML =
+      '<div class="backup-title">&#128190; Backup &amp; restore</div>' +
+      '<p class="backup-text">Your notes, practice progress' +
+        (Store.mode === 'local' ? ' and edits' : '') +
+        ' are stored in this browser only. Export a backup file now and then — ' +
+        'import it on another device, or after browser data is cleared.</p>' +
+      '<div class="backup-stats"></div>' +
+      '<div class="backup-origin">Notes and progress are stored for <b>' + location.origin +
+        '</b> in this browser. A different address (localhost vs 127.0.0.1), browser or ' +
+        'profile has its own, separate storage.</div>' +
+      '<div class="backup-actions">' +
+        '<button class="btn-ctrl" id="bk-export">&#11015; Export backup</button>' +
+        '<button class="btn-ctrl" id="bk-import">&#11014; Import backup&hellip;</button>' +
+        '<input type="file" id="bk-file" accept="application/json,.json" hidden>' +
+      '</div>' +
+      '<div class="backup-msg" id="bk-msg" role="status"></div>';
+
+    const stats = container.querySelector('.backup-stats');
+    const msg   = container.querySelector('#bk-msg');
+
+    function refreshStats() {
+      const n = collectNotes();
+      stats.textContent = noteCount(n) + ' notes on ' + Object.keys(n).length +
+        ' openings · ' + lastBackupText();
+      const warn = hasUnbackedData();
+      stats.classList.toggle('backup-warn', warn);
+      const det = container.closest('details');
+      const summary = det && det.querySelector('summary');
+      if (summary) {
+        summary.classList.toggle('backup-warn', warn);
+        summary.textContent = '💾 Backup & restore' + (warn ? ' — not backed up yet' : '');
+      }
+    }
+    refreshStats();
+
+    container.querySelector('#bk-export').addEventListener('click', () => {
+      exportBackup();
+      msg.textContent = 'Backup downloaded — keep the file somewhere safe.';
+      refreshStats();
+    });
+
+    const fileInput = container.querySelector('#bk-file');
+    container.querySelector('#bk-import').addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', async () => {
+      const f = fileInput.files[0];
+      fileInput.value = '';
+      if (!f) return;
+      try {
+        const result = await importFile(f);
+        if (result) { msg.textContent = result + ' Reloading…'; setTimeout(() => location.reload(), 1200); }
+      } catch (e) { msg.textContent = e.message; }
+    });
+  }
+
+  return { exportBackup, importFile, renderPanel, collect };
+})();
