@@ -19,6 +19,7 @@ let moveHistory    = [];
 // Practice progress for the current run (saved via progress.js)
 let runMistakes    = 0;      // wrong moves in this run
 let runRecorded    = false;  // completion already counted for this run
+let runPracticed   = false;  // this run already counted as "practised" (for the Recent list)
 
 // Branch support
 // Keep the original moves so restart always gets branches back
@@ -146,6 +147,7 @@ async function saveEdit() {
 // ── Init ─────────────────────────────────────────────────────────────────────
 // Called by game.html once the opening has been loaded from the Store.
 function initGame() {
+  Settings.renderBranchToggle(document.getElementById('branch-mode'));
   chess = new Chess();
   loadAnnotations();
   buildCoordinateLabels();
@@ -199,9 +201,11 @@ function scheduleComputerMove(delay) {
   if (moveIndex >= OPENING.moves.length) { isAnimating = false; return; }
   if (hasBranches(moveIndex)) {
     isAnimating = false;
-    showBranchSelector(() => {
+    showBranchSelector((label, random) => {
       isAnimating = true;
-      setTimeout(playComputerMove, delay || 700);
+      if (random) showComment('🎲 Random line: ' + label, 'info');
+      // in random mode leave a moment to read which line was picked
+      setTimeout(playComputerMove, random ? 1400 : (delay || 700));
     });
   } else {
     isAnimating = true;
@@ -215,17 +219,46 @@ function scheduleComputerMove(delay) {
  */
 function maybeShowBranchForUser() {
   if (isUserTurn() && moveIndex < OPENING.moves.length && hasBranches(moveIndex)) {
-    showBranchSelector(() => {
+    showBranchSelector((label, random) => {
       showComment(
-        'Branch selected — now play the first move of your chosen line on the board.',
+        random
+          ? '🎲 Random line: ' + label + ' — now play the first move of that line on the board.'
+          : 'Branch selected — now play the first move of your chosen line on the board.',
         'info'
       );
     });
   }
 }
 
-/** Show the branch selector overlay. `resumeFn` is called after the user picks. */
+/** Name shown for a line at a branch point (`branch` is null for the main line). */
+function branchName(branch, i) {
+  return branch ? (branch.label || ('Variation ' + i)) : 'Main Line';
+}
+
+/** Switch to the chosen line from the current move on (nothing to do for the main line). */
+function applyBranchChoice(branch) {
+  if (!branch) return;
+  branchSpliceIdx = moveIndex;
+  OPENING.moves.splice(moveIndex, OPENING.moves.length - moveIndex, ...branch.moves);
+  updateProgress();
+}
+
+/** Pick the main line or one of the branches with equal probability. */
+function chooseRandomBranch(resumeFn) {
+  const options = [null, ...(OPENING.moves[moveIndex].branches || [])];
+  const pick    = Math.floor(Math.random() * options.length);
+  applyBranchChoice(options[pick]);
+  hideBranchSelector();
+  resumeFn(branchName(options[pick], pick), true);
+}
+
+/**
+ * At a branch point: in "random" mode pick a line automatically, otherwise show the
+ * picker overlay. `resumeFn(label, wasRandom)` is called once a line has been chosen.
+ */
 function showBranchSelector(resumeFn) {
+  if (Settings.get('branchMode') === 'random') { chooseRandomBranch(resumeFn); return; }
+
   const m      = OPENING.moves[moveIndex];
   const optsEl = document.getElementById('branch-opts');
   optsEl.innerHTML = '';
@@ -234,28 +267,28 @@ function showBranchSelector(resumeFn) {
   const mainBtn = makeBranchButton('Main Line', m.san, true);
   mainBtn.addEventListener('click', () => {
     hideBranchSelector();
-    resumeFn();
+    resumeFn('Main Line', false);
   });
   optsEl.appendChild(mainBtn);
 
   // Branch buttons
   (m.branches || []).forEach((branch, i) => {
     const firstSan = branch.moves && branch.moves.length > 0 ? branch.moves[0].san : '?';
-    const btn = makeBranchButton(branch.label || ('Variation ' + (i + 1)), firstSan, false);
+    const btn = makeBranchButton(branchName(branch, i + 1), firstSan, false);
     btn.addEventListener('click', () => {
-      // Splice the chosen branch's moves in from this position
-      branchSpliceIdx = moveIndex;
-      OPENING.moves.splice(
-        moveIndex,
-        OPENING.moves.length - moveIndex,
-        ...branch.moves
-      );
-      updateProgress();
+      applyBranchChoice(branch);
       hideBranchSelector();
-      resumeFn();
+      resumeFn(branchName(branch, i + 1), false);
     });
     optsEl.appendChild(btn);
   });
+
+  // One-off random pick (the Random setting makes every branch point do this)
+  const rnd = document.createElement('button');
+  rnd.className = 'btn-branch-opt btn-branch-random';
+  rnd.textContent = '🎲 Random line';
+  rnd.addEventListener('click', () => chooseRandomBranch(resumeFn));
+  optsEl.appendChild(rnd);
 
   document.getElementById('branch-selector').style.display = 'flex';
 }
@@ -373,6 +406,12 @@ function attemptMove(from, to) {
 
   if (!result) { selectedSquare = null; validMoves = []; renderBoard(); return; }
 
+  // First real move of this run: it now counts as practised (feeds the Recent list)
+  if (!runPracticed) {
+    runPracticed = true;
+    Progress.recordPractice(OPENING.id, PLAYER_COLOR);
+  }
+
   if (result.san === bookEntry.san) {
     lastMoveFrom   = from; lastMoveTo = to;
     selectedSquare = null; validMoves = [];
@@ -473,7 +512,7 @@ function restartGame() {
 
   chess = new Chess();
   moveIndex = 0; moveHistory = [];
-  runMistakes = 0; runRecorded = false;
+  runMistakes = 0; runRecorded = false; runPracticed = false;
   selectedSquare = null; validMoves = [];
   lastMoveFrom   = null; lastMoveTo = null;
   isAnimating    = false;

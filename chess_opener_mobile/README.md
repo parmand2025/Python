@@ -24,11 +24,23 @@ Notes, practice progress and (on the phone) edits are kept in the **browser's st
 
 ## Getting changes onto the phone
 
-1. `python build.py` — creates `docs/` (a complete offline copy, stamped with a new build id).
+1. `python build.py` — creates `docs/` **at the root of the git repository** (the folder above this
+   project), a complete offline copy stamped with a new build id, plus an empty `.nojekyll`.
+   `docs/` belongs to the build script: anything else you put there is deleted on the next build.
 2. Publish the **contents of `docs/`** to any HTTPS static host
    (GitHub Pages "main / docs", Netlify drag-and-drop, Cloudflare Pages…).
 3. On the phone open the site in Chrome once (online) → menu → **Install app**. It then works with no signal.
 4. After each new publish, open the app once while online; it picks up the new version on the next launch.
+
+Before you commit, `python build.py --check` tells you whether `docs/` is out of date (it builds nothing and
+exits with an error if you changed the app but forgot to rebuild). `python tools/test_build.py` verifies that
+changing *any* published file changes the build id and the service worker.
+
+**Updating never touches your data.** An update only swaps the cached app files (the `chess-opener-*` caches).
+Your notes, practice progress, settings and on-device edits live in the browser's localStorage, which the app
+never clears on update. If a new build changes the bundled openings, your own edits still win and your own
+openings and deletions stay as they are. The one thing to avoid: renaming an opening's `id` in `openings.json`
+— progress and notes are filed under the id, so they would stop showing for that opening.
 
 Phones only run service workers over HTTPS, which is why a host is needed for the first visit.
 
@@ -54,24 +66,33 @@ To bring notes over from where the original app saved them:
 
 Also: open the app through `start.bat` (http://127.0.0.1:5001). Double-clicking `index.html` does not work.
 
+## Recent list and random branches
+
+- **Recent** (top of the home page): the last 10 openings you practised, newest first. An opening counts as
+  practised once you make a move in it (just opening it does not count).
+- **At branch points: Let me choose / Random** (home page and game page): in Random mode every opening picks
+  a line at random at each branch point — the main line and the branches are equally likely — and tells you
+  which one. The branch picker also has a one-off **Random line** button. Both settings are saved on the
+  device and included in backups.
+
 ## Folder map
 
 ```
 app.py          PC server: serves www/ and saves openings.json
-build.py        builds docs/ for publishing
+build.py        builds ../docs/ (repository root) for publishing
 start.bat       installs Flask if needed and starts the PC server
 www/            the app
   index.html game.html library.html edit.html
   js/store.js     data layer (PC server mode vs. on-device mode)
   js/notes.js     personal notes, keyed by board position
-  js/progress.js  practice progress     js/backup.js  export / import
+  js/progress.js  practice progress + recents    js/settings.js  preferences    js/backup.js  export / import
   js/game.js editor.js index.js library.js
   data/openings.json   the openings
   sw.js manifest.webmanifest icons/   offline + install support
   vendor/chess.min.js img/pieces/     bundled so nothing needs the internet
 tools/make_icons.py   regenerates the app icons
 backups/        (created on first save) previous copies of openings.json
-docs/           (created by build.py) what you publish
+(repo root)/docs/   created by build.py — what you publish
 ```
 
 ## Things to know

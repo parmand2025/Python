@@ -38,6 +38,7 @@ const Backup = (() => {
       mode:     Store.mode,
       notes:    collectNotes(),
       progress: Progress.getAll(),
+      settings: Settings.getAll(),
       edits:    Store.mode === 'local' ? Store.getOverlay() : null,
       openings: Store.list(),
     };
@@ -70,6 +71,7 @@ const Backup = (() => {
       }
     }
     if (data.progress) Progress.setAll(data.progress);
+    if (data.settings) Settings.setAll(data.settings);
 
     let libraryMsg = 'Library left unchanged.';
     if (Store.mode === 'local') {

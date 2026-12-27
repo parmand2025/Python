@@ -112,7 +112,12 @@ const Store = (() => {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' &&
         location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    // updateViaCache 'none' + an explicit update() make every visit look for a new
+    // build (browsers otherwise may wait up to a day), so published changes arrive
+    // the next time the phone is online.
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+      .then(reg => reg.update())
+      .catch(() => {});
   }
 
   async function reloadServerLibrary() {

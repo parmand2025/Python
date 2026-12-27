@@ -23,7 +23,26 @@ function progressLine(id) {
          bits.join(' &nbsp;·&nbsp; ') + '</div>';
 }
 
-function cardHtml(op) {
+/** "just now", "5 min ago", "2 hours ago", "yesterday", "3 days ago", or a date. */
+function timeAgo(t) {
+  const s = Math.max(0, (Date.now() - t) / 1000);
+  if (s < 60) return 'just now';
+  const m = Math.floor(s / 60);
+  if (m < 60) return m + ' min ago';
+  const h = Math.floor(m / 60);
+  if (h < 24) return h + (h === 1 ? ' hour ago' : ' hours ago');
+  const d = Math.floor(h / 24);
+  if (d === 1) return 'yesterday';
+  if (d < 7) return d + ' days ago';
+  return 'on ' + new Date(t).toLocaleDateString();
+}
+
+function recentLine(r) {
+  return '<div class="card-recent">&#128339; Practised ' + escapeHtml(timeAgo(r.last)) +
+         ' &middot; ' + (r.color === 'white' ? '&#9812; White' : '&#9818; Black') + '</div>';
+}
+
+function cardHtml(op, extra) {
   return '' +
     '<div class="opening-card" data-name="' + escapeHtml((op.name || '').toLowerCase()) +
     '" data-desc="' + escapeHtml((op.description || '').toLowerCase()) + '">' +
@@ -31,6 +50,7 @@ function cardHtml(op) {
       '<div class="card-name">' + escapeHtml(op.name) + '</div>' +
       '<div class="card-desc">' + escapeHtml(op.description) + '</div>' +
       '<div class="card-move-count">' + op.moves.length + ' half-moves</div>' +
+      (extra || '') +
       progressLine(op.id) +
       '<div class="card-actions">' +
         '<a class="btn-color btn-white" href="' + gameUrl(op.id, 'white') + '">&#9812; Play as White</a>' +
@@ -65,7 +85,16 @@ function renderHome() {
     groups.get(base).push(op);
   }
 
+  // "Recent": the last 10 openings you practised, newest first, above every category
+  const byId   = new Map(Store.list().map(o => [o.id, o]));
+  const recent = Progress.getRecent(10, id => byId.has(id));
   let html = '';
+  if (recent.length) {
+    html += '<section class="category-section recent-section"><h2 class="category-title">Recent</h2>' +
+            '<div class="opening-group"><div class="opening-grid">' +
+            recent.map(r => cardHtml(byId.get(r.id), recentLine(r))).join('') +
+            '</div></div></section>';
+  }
   for (const [cat, groups] of categories) {
     html += '<section class="category-section"><h2 class="category-title">' +
             escapeHtml(cat) + '</h2>';
@@ -104,7 +133,11 @@ function randomFrom(list) { return list[Math.floor(Math.random() * list.length)]
 
 Store.ready.then(() => {
   renderHome();
+  Settings.renderBranchToggle(document.getElementById('branch-mode'));
   Backup.renderPanel(document.getElementById('backup-panel'));
+
+  // Coming back with the browser's Back button: refresh the Recent list
+  window.addEventListener('pageshow', e => { if (e.persisted) renderHome(); });
 
   document.getElementById('search-input').addEventListener('input', filterOpenings);
 

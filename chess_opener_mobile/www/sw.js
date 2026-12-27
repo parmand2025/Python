@@ -2,8 +2,9 @@
    Service worker — makes the app work offline.
 
    build.py replaces the two lines below with a unique BUILD_ID and the
-   list of every file to cache. When you publish a new build, the phone
-   sees a different sw.js, installs the new cache and drops the old one.
+   list of every file to cache. The id changes whenever any published file
+   changes, so a phone that sees a different sw.js installs a fresh cache
+   for the new build and drops the old one.
 
    While developing (BUILD_ID === 'dev') this worker does nothing.
 ═══════════════════════════════════════════════════════════════ */
@@ -16,7 +17,9 @@ self.addEventListener('install', event => {
   if (BUILD_ID === 'dev') { self.skipWaiting(); return; }
   event.waitUntil(
     caches.open(CACHE)
-      .then(cache => cache.addAll(PRECACHE))
+      // cache: 'reload' skips the browser's HTTP cache, so a new build can never
+      // be filled with stale copies left over from the previous one.
+      .then(cache => cache.addAll(PRECACHE.map(url => new Request(url, { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -37,9 +40,11 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  // Pages are requested as game.html?opening=...; ignore the query so the
-  // cached copy of game.html is used for every opening.
+  // Answer only from THIS build's cache (never an older build's), ignoring the
+  // query string so game.html?opening=... uses the one cached game.html.
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req))
+    caches.open(CACHE)
+      .then(cache => cache.match(req, { ignoreSearch: true }))
+      .then(hit => hit || fetch(req))
   );
 });

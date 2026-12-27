@@ -68,6 +68,9 @@
         <div id="progress-label" class="progress-label"></div>
       </div>
 
+      <!-- How branch points are handled (applies to every opening) -->
+      <div id="branch-mode" class="setting-row branch-mode-card"></div>
+
       <!-- Edit book move -->
       <div class="edit-section">
         <button class="btn-edit-toggle" onclick="toggleEditSection()">&#9998; Edit Book Move</button>
@@ -115,6 +118,7 @@
   <script src="vendor/chess.min.js"></script>
   <script src="js/store.js"></script>
   <script src="js/progress.js"></script>
+  <script src="js/settings.js"></script>
   <script>
     Store.ready.then(function () {
       var params = new URLSearchParams(location.search);

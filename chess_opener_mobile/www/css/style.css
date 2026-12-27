@@ -1064,3 +1064,33 @@ a, button, .sq, .btn-branch-opt { touch-action: manipulation; -webkit-tap-highli
 .backup-details .backup-panel { margin-top: 0; border: none; border-top: 1px solid var(--border); border-radius: 0 0 var(--radius) var(--radius); }
 .backup-origin { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
 .backup-origin b { color: var(--accent); word-break: break-all; }
+
+/* ════════════════════════════════════════════════════════════
+   Recent section + branch-selection setting
+════════════════════════════════════════════════════════════ */
+.card-recent { font-size: 0.75rem; color: var(--text-muted); }
+.recent-section .category-title { color: var(--accent); }
+
+.setting-row {
+  display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+  margin-bottom: 1.25rem; font-size: 0.85rem; color: var(--text-muted);
+}
+.setting-label { white-space: nowrap; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.seg-btn {
+  padding: 0.4rem 0.85rem; min-height: 38px; background: var(--bg3); color: var(--text-muted);
+  border: none; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.seg-btn + .seg-btn { border-left: 1px solid var(--border); }
+.seg-btn:hover { color: var(--text); }
+.seg-btn.active { background: rgba(56,182,255,0.18); color: var(--accent); }
+
+/* on the game page the setting sits in the side panel as a small card */
+.branch-mode-card {
+  order: 2; margin-bottom: 0; padding: 0.5rem 0.9rem;
+  background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+}
+
+/* "Random line" button in the branch picker */
+.btn-branch-random { justify-content: center; border-style: dashed; color: var(--accent); }

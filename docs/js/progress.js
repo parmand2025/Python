@@ -40,6 +40,27 @@ const Progress = (() => {
 
     recordMistake(id, color) { touch(id, color, e => { e.mistakes++; }); },
 
+    /** The player made a move in a game: counts as "practised" (updates `last`). */
+    recordPractice(id, color) { touch(id, color, () => {}); },
+
+    /**
+     * The most recently practised openings, newest first:
+     * [{ id, color, last }]. `exists(id)` can drop openings that were deleted
+     * (so they don't use up one of the `limit` places).
+     */
+    getRecent(limit, exists) {
+      const rows = [];
+      for (const [id, e] of Object.entries(readAll())) {
+        if (exists && !exists(id)) continue;
+        const w = (e.white && e.white.last) || 0;
+        const b = (e.black && e.black.last) || 0;
+        const last = Math.max(w, b);
+        if (last > 0) rows.push({ id, color: w >= b ? 'white' : 'black', last });
+      }
+      rows.sort((a, c) => c.last - a.last);
+      return rows.slice(0, limit);
+    },
+
     /** `runMistakes` = wrong moves made during this run. */
     recordComplete(id, color, runMistakes) {
       touch(id, color, e => { e.completed++; if (!runMistakes) e.perfect++; });
