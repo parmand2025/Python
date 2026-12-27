@@ -602,38 +602,37 @@ function showComment(text, type) {
   document.getElementById('comment-card').className = 'comment-card ' + cfg.cls;
   document.getElementById('comment-icon').textContent = cfg.icon;
   document.getElementById('comment-text').textContent = text;
+  renderCommentLog();
 }
 
-/**
- * Show the annotation for the book move at `idx` that was just played.
- * If it is Black's half-move and White's half-move of the same full move
- * also has an annotation, both are shown, each labelled with its move.
- */
-function showMoveComment(idx, type) {
-  const entries = [];
-  if (idx % 2 === 1 && OPENING.moves[idx - 1] && OPENING.moves[idx - 1].comment) {
-    entries.push(idx - 1);
-  }
-  if (OPENING.moves[idx] && OPENING.moves[idx].comment) entries.push(idx);
-
-  if (entries.length === 0) { showComment('', type); return; }
-  if (entries.length === 1 && entries[0] === idx) {
-    showComment(OPENING.moves[idx].comment, type);
-    return;
-  }
-
-  showComment('', type);
+/** Scrollable history of the book notes for every half-move played so far. */
+function renderCommentLog() {
   const textEl = document.getElementById('comment-text');
-  for (const i of entries) {
-    const head = halfMoveLabel(i, OPENING.moves[i].san);
-
+  let log = document.getElementById('comment-log');
+  if (!log) {
+    log = document.createElement('div');
+    log.id = 'comment-log';
+    log.className = 'comment-log';
+    textEl.parentNode.insertBefore(log, textEl);
+  }
+  log.innerHTML = '';
+  for (let i = 0; i < moveIndex; i++) {
+    const move = OPENING.moves[i];
+    if (!move || !move.comment) continue;
     const line = document.createElement('div');
     line.className = 'comment-line';
     const san = document.createElement('span');
     san.className = 'comment-line-san';
-    san.textContent = head;
+    san.textContent = halfMoveLabel(i, move.san);
     line.appendChild(san);
-    line.appendChild(document.createTextNode(OPENING.moves[i].comment));
-    textEl.appendChild(line);
+    line.appendChild(document.createTextNode(move.comment));
+    log.appendChild(line);
   }
+  log.style.display = log.childNodes.length ? '' : 'none';
+  log.scrollTop = log.scrollHeight;     // newest note in view
+}
+
+/** After a move: the log shows the notes, so there is no extra status text. */
+function showMoveComment(idx, type) {
+  showComment('', type);
 }
