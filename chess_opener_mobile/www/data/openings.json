@@ -1544,7 +1544,7 @@
                 "wrong_hint": "The correct move is Nxb4."
               },
               {
-                "comment": "Not Nxe5?? after which Qf6 O-O and loses the knight (if d4 Bxd4 threatening mate, rook and queen fork if Qxd4)",
+                "comment": "Not Nxe5?? after which Qf6 O-O and loses the knight; if Bxf7 Kf8 and same predicament; if d4 Bxd4 threatening mate, rook; and queen fork with knight if Qxd4!",
                 "san": "c3",
                 "wrong_hint": "The correct move is c3."
               },
@@ -1656,7 +1656,7 @@
                 "wrong_hint": "The correct move is exd4."
               },
               {
-                "comment": "",
+                "comment": "Acceptable to capture cxd4; then ...Bb6, or Bb4 Kd2.\nIf dxc4 (check out compromised defense), Bxf7 Kxf7 Qd5 and take bishop.",
                 "san": "O-O",
                 "wrong_hint": "The correct move is O-O."
               },
@@ -1681,7 +1681,7 @@
                 "wrong_hint": "The correct move is Nc3."
               },
               {
-                "comment": "very useful for black in Evan's",
+                "comment": "very useful for black in Evan's. \nBg4 playable too.\nNf6 now too late, because e5 (planning exd6) dxe5 Ba3! Then if ...Bxd4 Qb3; if instead exd4 Re1 Be6 Ng5 dxc3 Bxe6!\nIf Ne7 Ng5! O-O Qh5!",
                 "san": "Na5",
                 "wrong_hint": "The correct move is Na5."
               },
@@ -1691,7 +1691,7 @@
                 "wrong_hint": "The correct move is Bd3."
               },
               {
-                "comment": "Nf6 still gets in trouble with e5; here Black planning O-O, Ng6 etc",
+                "comment": "Here Black planning O-O, Ng6 etc\nNow if e5 dxe5; not vulnerable now to Ng5/Qh5. \nNf6 still gets in trouble with e5",
                 "san": "Ne7",
                 "wrong_hint": "The correct move is Ne7."
               }
@@ -1700,10 +1700,10 @@
         ],
         "comment": "The bishop retreats to the a5 square where it is safe but somewhat passively placed.",
         "san": "Ba5",
-        "wrong_hint": "5...Ba5 is the main retreat — the bishop keeps an eye on the c3 square."
+        "wrong_hint": "5...Ba5 is the main retreat — the bishop keeps an eye on the c3 square. Bc5 good (see branch), Be7=Lasker, Bd6 just blocks the pawn so inferior."
       },
       {
-        "comment": "White strikes the center with full force. The Evans Gambit center is now established.",
+        "comment": "White strikes the center with full force. The Evans Gambit center is now established. O-O loses a tempo to Nf6",
         "san": "d4",
         "wrong_hint": "6.d4 is the Evans Gambit plan — White builds a massive center."
       },
@@ -1718,17 +1718,17 @@
                 "wrong_hint": "The correct move is d6."
               },
               {
-                "comment": "",
+                "comment": "If instead O-O, Bg4, Nf6, Bb6 all playable.",
                 "san": "Qb3",
                 "wrong_hint": "The correct move is Qb3."
               },
               {
-                "comment": "If instead Qf6 e5 and when N retreats Qa4 wins bishop",
+                "comment": "If instead Qf6 d5 and when N retreats Qa4 wins bishop",
                 "san": "Qd7",
                 "wrong_hint": "The correct move is Qd7."
               },
               {
-                "comment": "Or Nd2 recommended by Simon",
+                "comment": "Or Nd2 recommended by Simon\nIf O-O Bb6\nIf ...dxe5 Ba3",
                 "san": "dxe5",
                 "wrong_hint": "The correct move is dxe5."
               },
@@ -1736,6 +1736,21 @@
                 "comment": "",
                 "san": "Bb6",
                 "wrong_hint": "The correct move is Bb6."
+              },
+              {
+                "san": "Bb5",
+                "comment": "Played in Hikaru v Anand",
+                "wrong_hint": "The correct move is Bb5."
+              },
+              {
+                "san": "a6",
+                "comment": "",
+                "wrong_hint": "The correct move is a6."
+              },
+              {
+                "san": "Ba4",
+                "comment": "",
+                "wrong_hint": "The correct move is Ba4."
               }
             ]
           }
@@ -1840,9 +1855,49 @@
                 "wrong_hint": "The correct move is O-O+."
               }
             ]
+          },
+          {
+            "label": "Nf6",
+            "moves": [
+              {
+                "san": "Nf6",
+                "comment": "Very playable. Note this is different from when black bishop is on c5 and gets pushed back with cxd4 with loss of tempo.",
+                "wrong_hint": "The correct move is Nf6."
+              },
+              {
+                "san": "Ba3",
+                "comment": "Need this before e5, otherwise ...d5 favors black",
+                "wrong_hint": "The correct move is Ba3."
+              },
+              {
+                "san": "d6",
+                "comment": "...Nxe4 falls to Re1",
+                "wrong_hint": "The correct move is d6."
+              },
+              {
+                "san": "e5",
+                "comment": "If instead cxd4 O-O and comfortable for Black",
+                "wrong_hint": "The correct move is e5."
+              },
+              {
+                "san": "Ne4",
+                "comment": "Black tries to keep position closed. If Re1 d5 keeping shelter for Black king",
+                "wrong_hint": "The correct move is Ne4."
+              },
+              {
+                "san": "exd6",
+                "comment": "",
+                "wrong_hint": "The correct move is exd6."
+              },
+              {
+                "san": "cxd6",
+                "comment": "Careful if Re1. ...d5 now bishop again eyes f8, so instead ...O-O! Rxe4 d5 razor sharp but favors black",
+                "wrong_hint": "The correct move is cxd6."
+              }
+            ]
           }
         ],
-        "comment": "Black plays solidly, covering e5 and preparing to consolidate. A reliable defensive choice.",
+        "comment": "Black plays solidly, covering e5 and preparing to consolidate. A reliable defensive choice. Simon favors Ne7. \nNf6 also playable, Ba3 (Nxd3 Re1!) d6 e5\nIf dxc3 Qb3; if ...Qf6 Bg5; if ...Qe7 Nxc3 (Fisher game!)",
         "san": "d6",
         "wrong_hint": "7...d6 is the most solid — Black defends and tries to hold the extra material. Black should not take the pawn!"
       },
@@ -2122,12 +2177,12 @@
         "wrong_hint": "5.b5 continues the queenside attack, chasing the knight."
       },
       {
-        "comment": "Black's knight jumps to d4, attacking the Nf3. A typical counterplay idea in the Declined.",
+        "comment": "Black's knight jumps to d4, attacking the Nf3. A typical counterplay idea in the Declined. Less strong than Na5 but easier.\nNa5 very playable too. Consider Nxe5. ...Qf6 or g5 very sharp. ...Nh6 most solid perhaps. Lots of risks now for white incl ...Bd4. Best is unobvious Be2; now if ...Bd4 Nc4 (need to study this...)",
         "san": "Nd4",
         "wrong_hint": "5...Nd4 is the most active reply — attacking the f3 knight and creating complications."
       },
       {
-        "comment": "White accepts the trade, removing the active knight.",
+        "comment": "White accepts the trade, removing the active knight.\nNxe5? falls to Qg5; if Nxf7 Qxg2 Rf1 Qxe4 Be2 Nf3++",
         "san": "Nxd4",
         "wrong_hint": "6.Nxd4 trades the knight, simplifying but giving Black the bishop pair."
       },

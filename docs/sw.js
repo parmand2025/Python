@@ -8,7 +8,7 @@
 
    While developing (BUILD_ID === 'dev') this worker does nothing.
 ═══════════════════════════════════════════════════════════════ */
-const BUILD_ID = '22d8802291c5';
+const BUILD_ID = '5f2cad243248';
 const PRECACHE = ["./", "css/style.css", "data/openings.json", "edit.html", "game.html", "icons/icon-192.png", "icons/icon-512.png", "img/pieces/bB.svg", "img/pieces/bK.svg", "img/pieces/bN.svg", "img/pieces/bP.svg", "img/pieces/bQ.svg", "img/pieces/bR.svg", "img/pieces/wB.svg", "img/pieces/wK.svg", "img/pieces/wN.svg", "img/pieces/wP.svg", "img/pieces/wQ.svg", "img/pieces/wR.svg", "index.html", "js/Backups/backup - Copy (2).js", "js/Backups/backup - Copy (3).js", "js/Backups/backup - Copy.js", "js/Backups/store - Copy.js", "js/backup.js", "js/editor.js", "js/game.js", "js/index.js", "js/library.js", "js/notes.js", "js/progress.js", "js/settings.js", "js/store.js", "library.html", "manifest.webmanifest", "vendor/chess.min.js"];
 
 const CACHE = 'chess-opener-' + BUILD_ID;
