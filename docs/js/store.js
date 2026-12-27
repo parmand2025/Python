@@ -124,6 +124,19 @@ const Store = (() => {
     library = await fetchJson('api/openings', { cache: 'no-store' });
   }
 
+  // ── recently edited (kept per device) ──────────────────────────────────────
+  const RECENT_KEY = 'chess_opener_recent_edits';
+  function recentIds() {
+    try {
+      const a = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+      return Array.isArray(a) ? a : [];
+    } catch (e) { return []; }
+  }
+  function markEdited(id) {
+    const next = [id].concat(recentIds().filter(x => x !== id)).slice(0, 30);
+    localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+  }
+
   // ── library import ─────────────────────────────────────────────────────────
   function stable(v) {                       // compare ignoring key order
     if (Array.isArray(v)) return '[' + v.map(stable).join(',') + ']';
@@ -162,6 +175,11 @@ const Store = (() => {
     /** All openings (treat as read-only). */
     list() { return library; },
 
+    /** The last 10 openings edited on this device, newest first. */
+    recentlyEdited() {
+      return recentIds().map(id => library.find(o => o.id === id)).filter(Boolean).slice(0, 10);
+    },
+
     /** A deep copy of one opening, or null. */
     get(id) {
       const o = library.find(x => x.id === id);
@@ -176,6 +194,7 @@ const Store = (() => {
       if (mode === 'server') {
         const r = await api('POST', 'api/openings', data);
         await reloadServerLibrary();
+        markEdited(r.id);
         return r.id;
       }
       const id = uniqueId(slugify(name));
@@ -187,6 +206,7 @@ const Store = (() => {
         moves:       clone(data.moves || []),
       };
       saveOverlay(); rebuildLibrary();
+      markEdited(id);
       return id;
     },
 
@@ -194,6 +214,7 @@ const Store = (() => {
       if (mode === 'server') {
         await api('PUT', 'api/openings/' + encodeURIComponent(id), fields);
         await reloadServerLibrary();
+        markEdited(id);
         return;
       }
       const cur = library.find(o => o.id === id);
@@ -202,6 +223,7 @@ const Store = (() => {
       for (const f of ['name', 'eco', 'category', 'description', 'moves']) {
         if (f in fields) next[f] = clone(fields[f]);
       }
+      markEdited(id);
       if (overlay.added[id]) overlay.added[id] = next;
       else                   overlay.edited[id] = next;
       saveOverlay(); rebuildLibrary();
@@ -225,6 +247,7 @@ const Store = (() => {
       if (mode === 'server') {
         const r = await api('POST', 'api/openings/' + encodeURIComponent(id) + '/clone');
         await reloadServerLibrary();
+        markEdited(r.id);
         return r.id;
       }
       const src = library.find(o => o.id === id);
@@ -234,6 +257,7 @@ const Store = (() => {
       copy.name = src.name + ' (copy)';
       overlay.added[copy.id] = copy;
       saveOverlay(); rebuildLibrary();
+      markEdited(copy.id);
       return copy.id;
     },
 
@@ -242,6 +266,7 @@ const Store = (() => {
       if (mode === 'server') {
         await api('PATCH', 'api/opening/' + encodeURIComponent(id) + '/move/' + idx, fields);
         await reloadServerLibrary();
+        markEdited(id);
         return;
       }
       const cur = library.find(o => o.id === id);
@@ -250,6 +275,7 @@ const Store = (() => {
       for (const f of ['san', 'comment', 'wrong_hint']) {
         if (f in fields) next.moves[idx][f] = fields[f];
       }
+      markEdited(id);
       if (overlay.added[id]) overlay.added[id] = next;
       else                   overlay.edited[id] = next;
       saveOverlay(); rebuildLibrary();

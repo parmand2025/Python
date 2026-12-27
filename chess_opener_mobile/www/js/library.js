@@ -2,7 +2,7 @@
 
 let currentSort = 'alpha';
 
-function libRowHtml(op) {
+function libRowHtml(op, isRecent) {
   const id   = escapeHtml(op.id);
   const eid  = encodeURIComponent(op.id);
   let tag = '', reset = '';
@@ -12,7 +12,7 @@ function libRowHtml(op) {
     reset = '<button class="btn-lib" data-act="reset" title="Discard local edits and use the bundled version">&#8634;</button>';
   }
   return '' +
-    '<div class="lib-row" data-id="' + id + '" id="lib-' + id + '">' +
+    '<div class="lib-row" data-id="' + id + '"' + (isRecent ? '' : ' id="lib-' + id + '"') + '>' +
       '<span class="card-eco lib-eco">' + escapeHtml(op.eco) + '</span>' +
       '<span class="lib-name">' + escapeHtml(op.name) + tag + '</span>' +
       '<span class="lib-moves">' + op.moves.length + '</span>' +
@@ -34,18 +34,20 @@ function renderLibrary() {
     categories.get(cat).push(op);
   }
 
-  let html = '';
-  for (const [cat, ops] of categories) {
-    html += '<section class="category-section">' +
+  const section = (cat, ops, isRecent) =>
+    '<section class="category-section">' +
       '<h2 class="category-title">' + escapeHtml(cat) + '</h2>' +
-      '<div class="lib-table">' +
+      '<div class="lib-table' + (isRecent ? ' lib-recent' : '') + '">' +
         '<div class="lib-header">' +
           '<span class="lh-eco">ECO</span><span class="lh-name">Opening</span>' +
           '<span class="lh-moves">Moves</span><span class="lh-actions">Actions</span>' +
         '</div>' +
-        ops.map(libRowHtml).join('') +
+        ops.map(op => libRowHtml(op, isRecent)).join('') +
       '</div></section>';
-  }
+
+  const recent = Store.recentlyEdited();
+  let html = recent.length ? section('Recent', recent, true) : '';
+  for (const [cat, ops] of categories) html += section(cat, ops, false);
   document.getElementById('library-container').innerHTML = html;
   sortLibrary(currentSort);
 }
@@ -55,7 +57,7 @@ function sortLibrary(mode) {
   document.querySelectorAll('.btn-sort').forEach(b => b.classList.remove('active'));
   document.getElementById('sort-btn-' + mode).classList.add('active');
 
-  document.querySelectorAll('.lib-table').forEach(table => {
+  document.querySelectorAll('.lib-table:not(.lib-recent)').forEach(table => {
     const rows = Array.from(table.querySelectorAll('.lib-row'));
     rows.sort((a, b) => {
       if (mode === 'alpha') {
