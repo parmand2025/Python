@@ -165,7 +165,8 @@
       document.getElementById('cat-list').innerHTML = Store.categories()
         .map(function (c) { return '<option value="' + escapeHtml(c) + '">'; }).join('');
 
-      return loadScripts(['js/notes.js', 'js/editor.js']).then(function () { initEditor(); });
+      return loadScripts(['js/notes.js', 'js/editor.js', 'js/editor-guard.js'])
+        .then(function () { initEditor(); initGuard(); });
     }).catch(function (err) {
       alert('Could not load the editor: ' + err.message);
     });
