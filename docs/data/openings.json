@@ -2341,9 +2341,277 @@
         "wrong_hint": "6...Nc6 develops and attacks e5 — Black must create pressure on the center."
       },
       {
-        "comment": "White develops the knight, defending e5 and preparing to castle.",
+        "comment": "White develops the knight, defending e5 and preparing to castle. Sam says inaccurate b/c Bg4",
         "san": "Nf3",
-        "wrong_hint": "7.Nf3 develops and defends e5."
+        "wrong_hint": "7.Nf3 develops and defends e5.",
+        "branches": [
+          {
+            "label": "Be3",
+            "moves": [
+              {
+                "san": "Be3",
+                "comment": "",
+                "wrong_hint": "The correct move is Be3."
+              },
+              {
+                "san": "Bf5",
+                "comment": "",
+                "wrong_hint": "The correct move is Bf5."
+              },
+              {
+                "san": "Nc3",
+                "comment": "",
+                "wrong_hint": "The correct move is Nc3."
+              },
+              {
+                "san": "e6",
+                "comment": "",
+                "wrong_hint": "The correct move is e6."
+              },
+              {
+                "san": "Nf3",
+                "comment": "If instead Be2 Be7 Nf3; d5 mistake here Nb4",
+                "wrong_hint": "The correct move is Nf3."
+              },
+              {
+                "san": "Be7",
+                "comment": "Bg4 suspect",
+                "wrong_hint": "The correct move is Be7."
+              },
+              {
+                "san": "d5",
+                "comment": "",
+                "wrong_hint": "The correct move is d5.",
+                "branches": [
+                  {
+                    "label": "Be2 more popular",
+                    "moves": [
+                      {
+                        "san": "Be2",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Be2."
+                      },
+                      {
+                        "san": "f6",
+                        "comment": "",
+                        "wrong_hint": "The correct move is f6."
+                      },
+                      {
+                        "san": "O-O",
+                        "comment": "",
+                        "wrong_hint": "The correct move is O-O."
+                      },
+                      {
+                        "san": "O-O",
+                        "comment": "",
+                        "wrong_hint": "The correct move is O-O."
+                      },
+                      {
+                        "san": "exf6",
+                        "comment": "",
+                        "wrong_hint": "The correct move is exf6."
+                      },
+                      {
+                        "san": "Bxf6",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Bxf6."
+                      },
+                      {
+                        "san": "Qd2",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Qd2."
+                      },
+                      {
+                        "san": "Qe7",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Qe7."
+                      },
+                      {
+                        "san": "Rad1",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Rad1."
+                      },
+                      {
+                        "san": "Rad8",
+                        "comment": "lots of options",
+                        "wrong_hint": "The correct move is Rad8."
+                      },
+                      {
+                        "san": "Qc1",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Qc1."
+                      },
+                      {
+                        "san": "Rd7",
+                        "comment": "Aiming for Rfd8, e5",
+                        "wrong_hint": "The correct move is Rd7."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "san": "exd5",
+                "comment": "",
+                "wrong_hint": "The correct move is exd5."
+              },
+              {
+                "san": "cxd5",
+                "comment": "",
+                "wrong_hint": "The correct move is cxd5."
+              },
+              {
+                "san": "Nb4",
+                "comment": "",
+                "wrong_hint": "The correct move is Nb4."
+              },
+              {
+                "san": "Nd4",
+                "comment": "unlike earlier premature d5",
+                "wrong_hint": "The correct move is Nd4."
+              },
+              {
+                "san": "Bd7",
+                "comment": "",
+                "wrong_hint": "The correct move is Bd7."
+              },
+              {
+                "san": "e6",
+                "comment": "",
+                "wrong_hint": "The correct move is e6.",
+                "branches": [
+                  {
+                    "label": "Qf3 highly theoretical",
+                    "moves": [
+                      {
+                        "san": "Qf3",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Qf3."
+                      },
+                      {
+                        "san": "c5",
+                        "comment": "This is the only move!",
+                        "wrong_hint": "The correct move is c5."
+                      },
+                      {
+                        "san": "dxc6",
+                        "comment": "",
+                        "wrong_hint": "The correct move is dxc6.",
+                        "branches": [
+                          {
+                            "label": "Nf5",
+                            "moves": [
+                              {
+                                "san": "Nf5",
+                                "comment": "",
+                                "wrong_hint": "The correct move is Nf5."
+                              },
+                              {
+                                "san": "Nc2+",
+                                "comment": "",
+                                "wrong_hint": "The correct move is Nc2+."
+                              },
+                              {
+                                "san": "Kd2",
+                                "comment": "",
+                                "wrong_hint": "The correct move is Kd2."
+                              },
+                              {
+                                "san": "Bxf5",
+                                "comment": "Forget the rook!",
+                                "wrong_hint": "The correct move is Bxf5."
+                              },
+                              {
+                                "san": "Qxf5",
+                                "comment": "",
+                                "wrong_hint": "The correct move is Qxf5."
+                              },
+                              {
+                                "san": "Nxe3",
+                                "comment": "",
+                                "wrong_hint": "The correct move is Nxe3."
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "san": "Bxc6",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Bxc6."
+                      },
+                      {
+                        "san": "Nxc6",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Nxc6."
+                      },
+                      {
+                        "san": "Nxc6",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Nxc6."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "san": "fxe6",
+                "comment": "",
+                "wrong_hint": "The correct move is fxe6."
+              },
+              {
+                "san": "dxe6",
+                "comment": "",
+                "wrong_hint": "The correct move is dxe6."
+              },
+              {
+                "san": "Bc6",
+                "comment": "",
+                "wrong_hint": "The correct move is Bc6."
+              },
+              {
+                "san": "Qg4",
+                "comment": "",
+                "wrong_hint": "The correct move is Qg4."
+              },
+              {
+                "san": "Bh4+",
+                "comment": "",
+                "wrong_hint": "The correct move is Bh4+."
+              },
+              {
+                "san": "g3",
+                "comment": "",
+                "wrong_hint": "The correct move is g3."
+              },
+              {
+                "san": "Bxh1",
+                "comment": "",
+                "wrong_hint": "The correct move is Bxh1."
+              },
+              {
+                "san": "O-O-O",
+                "comment": "",
+                "wrong_hint": "The correct move is O-O-O."
+              },
+              {
+                "san": "O-O",
+                "comment": "",
+                "wrong_hint": "The correct move is O-O."
+              },
+              {
+                "san": "gxh4",
+                "comment": "",
+                "wrong_hint": "The correct move is gxh4."
+              },
+              {
+                "san": "Qf6",
+                "comment": "",
+                "wrong_hint": "The correct move is Qf6."
+              }
+            ]
+          }
+        ]
       },
       {
         "comment": "Black pins the Nf3, preventing it from reinforcing the center.",
@@ -2402,25 +2670,117 @@
       {
         "comment": "The Modern Variation — White develops sensibly instead of the aggressive c4 and f4.",
         "san": "Nf3",
-        "wrong_hint": "4.Nf3 is the Modern Variation — solid development, not the Four Pawns Attack."
+        "wrong_hint": "4.Nf3 is the Modern Variation — solid development, not the Four Pawns Attack.",
+        "branches": [
+          {
+            "label": "Variation 1",
+            "moves": [
+              {
+                "san": "Bc4",
+                "comment": "",
+                "wrong_hint": "The correct move is Bc4."
+              },
+              {
+                "san": "Nb6",
+                "comment": "",
+                "wrong_hint": "The correct move is Nb6."
+              },
+              {
+                "san": "Bb3",
+                "comment": "",
+                "wrong_hint": "The correct move is Bb3."
+              },
+              {
+                "san": "dxe5",
+                "comment": "",
+                "wrong_hint": "The correct move is dxe5."
+              },
+              {
+                "san": "Qh5",
+                "comment": "",
+                "wrong_hint": "The correct move is Qh5."
+              },
+              {
+                "san": "e6",
+                "comment": "",
+                "wrong_hint": "The correct move is e6."
+              },
+              {
+                "san": "dxe5",
+                "comment": "",
+                "wrong_hint": "The correct move is dxe5."
+              },
+              {
+                "san": "a5",
+                "comment": "",
+                "wrong_hint": "The correct move is a5."
+              },
+              {
+                "san": "a4",
+                "comment": "",
+                "wrong_hint": "The correct move is a4."
+              },
+              {
+                "san": "N8d7",
+                "comment": "Aim Nc5",
+                "wrong_hint": "The correct move is N8d7."
+              }
+            ]
+          },
+          {
+            "label": "Variation 2",
+            "moves": [
+              {
+                "san": "f4",
+                "comment": "",
+                "wrong_hint": "The correct move is f4."
+              },
+              {
+                "san": "Bf5",
+                "comment": "",
+                "wrong_hint": "The correct move is Bf5."
+              },
+              {
+                "san": "Nf3",
+                "comment": "if c4?? Nb4",
+                "wrong_hint": "The correct move is Nf3."
+              },
+              {
+                "san": "dxe5",
+                "comment": "",
+                "wrong_hint": "The correct move is dxe5."
+              },
+              {
+                "san": "fxe5",
+                "comment": "",
+                "wrong_hint": "The correct move is fxe5."
+              },
+              {
+                "san": "e6",
+                "comment": "Aim c5, Nc6, Qb6, Rd8",
+                "wrong_hint": "The correct move is e6."
+              }
+            ]
+          }
+        ]
       },
       {
-        "comment": "Black takes the e5 pawn, trading it to activate pieces.",
+        "comment": "Black takes the e5 pawn, trading it to activate pieces. Bg4, g6 also popular",
         "san": "dxe5",
         "wrong_hint": "4...dxe5 exchanges the pawn, opening lines for Black's pieces."
       },
       {
-        "comment": "White recaptures with the knight, centralizing it powerfully.",
+        "comment": "White recaptures with the knight, centralizing it powerfully. If dxe5 Bg4; c4 and subsequent queen trade is OK for Black",
         "san": "Nxe5",
         "wrong_hint": "5.Nxe5 recaptures centrally with a strong knight."
       },
       {
-        "comment": "Black plays c6, preparing to challenge the central knight with ...Nd7 and ...Nxe5.",
+        "comment": "Black plays c6, preparing to challenge the central knight with ...Nd7 and ...Nxe5. Not Nd7 (Nxf7, Qh5)",
         "san": "c6",
         "wrong_hint": "5...c6 is the solid approach — preparing to challenge the Ne5."
       },
       {
-        "comment": "White develops the bishop modestly, preparing to castle and maintaining a solid setup.",
+        "comment": "White develops the bishop modestly, preparing to castle and maintaining a solid setup. Not c4 Nb4 a3 Qxd4! \nBc4 Nd7 (aim b5)\nBd3 g6 (aim Bg7 since Q does not defend d4 anymore)",
         "san": "Be2",
         "wrong_hint": "6.Be2 is the solid Modern approach — developing without overcommitting."
       },
@@ -2430,22 +2790,22 @@
         "wrong_hint": "6...Bf5 develops the bishop outside the pawn chain, just like the Caro-Kann."
       },
       {
-        "comment": "White castles, completing development.",
+        "comment": "White castles, completing development. G4 more theoretical Be6 f4 f6 f5 Bg8 Nd3 e5",
         "san": "O-O",
         "wrong_hint": "7.O-O castles and completes development."
       },
       {
-        "comment": "Black solidifies the structure, preparing Be7 and Nd7.",
+        "comment": "Black solidifies the structure, preparing Be7 and Nd7. Simon has Nd7 then e6",
         "san": "e6",
         "wrong_hint": "7...e6 is solid — preparing to develop the remaining pieces."
       },
       {
-        "comment": "White chases the Nd5 away, gaining more space.",
+        "comment": "White chases the Nd5 away, gaining more space. SImon has Nf3 then c4",
         "san": "c4",
         "wrong_hint": "8.c4 attacks the Nd5, forcing it to retreat."
       },
       {
-        "comment": "The knight retreats to b6, where it will maneuver to c4 or d5 in the future.",
+        "comment": "The knight retreats to b6, where it will maneuver to c4 or d5 in the future. Simon says Ndf6  (Aim Bd6, O-O, Rcd8, push pawns)",
         "san": "Nb6",
         "wrong_hint": "8...Nb6 is the standard retreat — the knight heads to c4 or d7 for reactivation."
       }
@@ -2479,7 +2839,7 @@
         "wrong_hint": "2...Nd5 is the Alekhine retreat."
       },
       {
-        "comment": "White builds the center.",
+        "comment": "White builds the center. c4 can transpose to this.",
         "san": "d4",
         "wrong_hint": "3.d4 builds the center."
       },
@@ -2489,9 +2849,311 @@
         "wrong_hint": "3...d6 challenges White's center."
       },
       {
-        "comment": "The Exchange Variation — White trades the e5 pawn for d6 immediately, giving Black a symmetrical pawn structure.",
+        "comment": "The Exchange Variation — White trades the e5 pawn for d6 immediately, giving Black a symmetrical pawn structure. If c4 Nd6, then exd6",
         "san": "exd6",
-        "wrong_hint": "4.exd6 is the Exchange Variation — White simplifies with an early trade."
+        "wrong_hint": "4.exd6 is the Exchange Variation — White simplifies with an early trade.",
+        "branches": [
+          {
+            "label": "c4",
+            "moves": [
+              {
+                "san": "c4",
+                "comment": "",
+                "wrong_hint": "The correct move is c4."
+              },
+              {
+                "san": "Nb6",
+                "comment": "",
+                "wrong_hint": "The correct move is Nb6."
+              },
+              {
+                "san": "exd6",
+                "comment": "",
+                "wrong_hint": "The correct move is exd6."
+              },
+              {
+                "san": "cxd6",
+                "comment": "not as good as exd6 which is main line (...exd6 exd6 eg Nc3 Be7 (always 6th move)",
+                "wrong_hint": "The correct move is cxd6.",
+                "branches": [
+                  {
+                    "label": "exd6",
+                    "moves": [
+                      {
+                        "san": "exd6",
+                        "comment": "This is Sam's recommendation",
+                        "wrong_hint": "The correct move is exd6."
+                      },
+                      {
+                        "san": "Nc3",
+                        "comment": "Note that like other Alekhine variations this slightly favors white",
+                        "wrong_hint": "The correct move is Nc3."
+                      },
+                      {
+                        "san": "Be7",
+                        "comment": "Always our 6th move here",
+                        "wrong_hint": "The correct move is Be7."
+                      },
+                      {
+                        "san": "Bd3",
+                        "comment": "Alternatives: h3 happy for Black since didn't want to go Bg4 anyway",
+                        "wrong_hint": "The correct move is Bd3.",
+                        "branches": [
+                          {
+                            "label": "Nf3",
+                            "moves": [
+                              {
+                                "san": "Nf3",
+                                "comment": "",
+                                "wrong_hint": "The correct move is Nf3."
+                              },
+                              {
+                                "san": "O-O",
+                                "comment": "Not Bg4 b/c of h3 then eventually g4, and don't want to trade that bishop for a knight",
+                                "wrong_hint": "The correct move is O-O."
+                              },
+                              {
+                                "san": "Be2",
+                                "comment": "",
+                                "wrong_hint": "The correct move is Be2."
+                              },
+                              {
+                                "san": "Be6",
+                                "comment": "Classic Alekhine move and position",
+                                "wrong_hint": "The correct move is Be6."
+                              },
+                              {
+                                "san": "d5",
+                                "comment": "",
+                                "wrong_hint": "The correct move is d5.",
+                                "branches": [
+                                  {
+                                    "label": "Variation 1",
+                                    "moves": [
+                                      {
+                                        "san": "b3",
+                                        "comment": "b3",
+                                        "wrong_hint": "The correct move is b3."
+                                      },
+                                      {
+                                        "san": "d5",
+                                        "comment": "",
+                                        "wrong_hint": "The correct move is d5."
+                                      },
+                                      {
+                                        "san": "c5",
+                                        "comment": "",
+                                        "wrong_hint": "The correct move is c5."
+                                      },
+                                      {
+                                        "san": "Nc8",
+                                        "comment": "Aim Bf6 Ne7-f5",
+                                        "wrong_hint": "The correct move is Nc8."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "san": "Bg4",
+                                "comment": "Now can do it b/c W's light bishop would be weak and B's dark bishop and Nb8d7 strong.",
+                                "wrong_hint": "The correct move is Bg4."
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "san": "O-O",
+                        "comment": "",
+                        "wrong_hint": "The correct move is O-O."
+                      },
+                      {
+                        "san": "Nge2",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Nge2.",
+                        "branches": [
+                          {
+                            "label": "Variation 1",
+                            "moves": [
+                              {
+                                "san": "Nf3",
+                                "comment": "",
+                                "wrong_hint": "The correct move is Nf3."
+                              },
+                              {
+                                "san": "Be6",
+                                "comment": "",
+                                "wrong_hint": "The correct move is Be6."
+                              },
+                              {
+                                "san": "b3",
+                                "comment": "remember if d5 Bg4 and happy to trade",
+                                "wrong_hint": "The correct move is b3.",
+                                "branches": [
+                                  {
+                                    "label": "Variation 1",
+                                    "moves": [
+                                      {
+                                        "san": "Qe2",
+                                        "comment": "",
+                                        "wrong_hint": "The correct move is Qe2."
+                                      },
+                                      {
+                                        "san": "Re8",
+                                        "comment": "",
+                                        "wrong_hint": "The correct move is Re8."
+                                      },
+                                      {
+                                        "san": "O-O",
+                                        "comment": "",
+                                        "wrong_hint": "The correct move is O-O."
+                                      },
+                                      {
+                                        "san": "Bf6",
+                                        "comment": "",
+                                        "wrong_hint": "The correct move is Bf6."
+                                      },
+                                      {
+                                        "san": "Be3",
+                                        "comment": "",
+                                        "wrong_hint": "The correct move is Be3."
+                                      },
+                                      {
+                                        "san": "d5",
+                                        "comment": "",
+                                        "wrong_hint": "The correct move is d5."
+                                      },
+                                      {
+                                        "san": "c5",
+                                        "comment": "",
+                                        "wrong_hint": "The correct move is c5."
+                                      },
+                                      {
+                                        "san": "Nc4",
+                                        "comment": "otherwise will be squeezed in the center",
+                                        "wrong_hint": "The correct move is Nc4."
+                                      },
+                                      {
+                                        "san": "Bxc4",
+                                        "comment": "",
+                                        "wrong_hint": "The correct move is Bxc4."
+                                      },
+                                      {
+                                        "san": "dxc4",
+                                        "comment": "",
+                                        "wrong_hint": "The correct move is dxc4."
+                                      },
+                                      {
+                                        "san": "Rad1",
+                                        "comment": "",
+                                        "wrong_hint": "The correct move is Rad1."
+                                      },
+                                      {
+                                        "san": "Bd5",
+                                        "comment": "",
+                                        "wrong_hint": "The correct move is Bd5."
+                                      },
+                                      {
+                                        "san": "Ne5",
+                                        "comment": "",
+                                        "wrong_hint": "The correct move is Ne5."
+                                      },
+                                      {
+                                        "san": "Nc6",
+                                        "comment": "works only because if Nxc4 Bxd4",
+                                        "wrong_hint": "The correct move is Nc6."
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "san": "d5",
+                                "comment": "",
+                                "wrong_hint": "The correct move is d5."
+                              },
+                              {
+                                "san": "c5",
+                                "comment": "",
+                                "wrong_hint": "The correct move is c5."
+                              },
+                              {
+                                "san": "N6d7",
+                                "comment": "unlike other vars where Nc8 slightly better; can aim Bf6 (and consider Nxc5)",
+                                "wrong_hint": "The correct move is N6d7."
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "san": "Nc6",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Nc6."
+                      },
+                      {
+                        "san": "O-O",
+                        "comment": "",
+                        "wrong_hint": "The correct move is O-O."
+                      },
+                      {
+                        "san": "Re8",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Re8."
+                      },
+                      {
+                        "san": "b3",
+                        "comment": "",
+                        "wrong_hint": "The correct move is b3."
+                      },
+                      {
+                        "san": "a5",
+                        "comment": "this is useful move in such positions to undermine b3",
+                        "wrong_hint": "The correct move is a5."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "san": "Nc3",
+                "comment": "",
+                "wrong_hint": "The correct move is Nc3."
+              },
+              {
+                "san": "g6",
+                "comment": "",
+                "wrong_hint": "The correct move is g6."
+              },
+              {
+                "san": "Be3",
+                "comment": "",
+                "wrong_hint": "The correct move is Be3."
+              },
+              {
+                "san": "Bg7",
+                "comment": "",
+                "wrong_hint": "The correct move is Bg7."
+              },
+              {
+                "san": "Rc1",
+                "comment": "",
+                "wrong_hint": "The correct move is Rc1."
+              },
+              {
+                "san": "O-O",
+                "comment": "",
+                "wrong_hint": "The correct move is O-O."
+              },
+              {
+                "san": "b3",
+                "comment": "hard now for black to dvp queenside",
+                "wrong_hint": "The correct move is b3."
+              }
+            ]
+          }
+        ]
       },
       {
         "comment": "Black recaptures with the e-pawn, keeping good central pawn symmetry.",
@@ -6025,7 +6687,294 @@
     "id": "danish_gambit",
     "name": "Danish gambit",
     "eco": "",
-    "category": "Open Games (1.e4 e5)",
+    "category": "Semi-Open Games (1.e4)",
+    "description": "",
+    "moves": [
+      {
+        "comment": "",
+        "san": "e4",
+        "wrong_hint": "The correct move is e4."
+      },
+      {
+        "comment": "",
+        "san": "e5",
+        "wrong_hint": "The correct move is e5."
+      },
+      {
+        "comment": "",
+        "san": "d4",
+        "wrong_hint": "The correct move is d4."
+      },
+      {
+        "comment": "",
+        "san": "exd4",
+        "wrong_hint": "The correct move is exd4."
+      },
+      {
+        "comment": "",
+        "san": "c3",
+        "wrong_hint": "The correct move is c3."
+      },
+      {
+        "branches": [
+          {
+            "label": "Variation 1",
+            "moves": [
+              {
+                "comment": "",
+                "san": "dxc3",
+                "wrong_hint": "The correct move is dxc3."
+              },
+              {
+                "comment": "The real gambit!",
+                "san": "Bc4",
+                "wrong_hint": "The correct move is Bc4."
+              },
+              {
+                "comment": "If d6, Nf3 Nc6 O-O Nf6 Qb3",
+                "san": "cxb2",
+                "wrong_hint": "The correct move is cxb2."
+              },
+              {
+                "comment": "Big goal is Qb3, Nf2, O-O, Nc3 or Nd2",
+                "san": "Bxb2",
+                "wrong_hint": "The correct move is Bxb2."
+              },
+              {
+                "branches": [
+                  {
+                    "label": "Variation 1",
+                    "moves": [
+                      {
+                        "comment": "d5",
+                        "san": "d5",
+                        "wrong_hint": "The correct move is d5."
+                      },
+                      {
+                        "comment": "",
+                        "san": "Bxd5",
+                        "wrong_hint": "The correct move is Bxd5."
+                      },
+                      {
+                        "comment": "",
+                        "san": "Nf6",
+                        "wrong_hint": "The correct move is Nf6."
+                      },
+                      {
+                        "comment": "More daring... Also consider Bxf7 and trade queens",
+                        "san": "Nc3",
+                        "wrong_hint": "The correct move is Nc3."
+                      },
+                      {
+                        "comment": "forced",
+                        "san": "Nxd5",
+                        "wrong_hint": "The correct move is Nxd5."
+                      },
+                      {
+                        "comment": "",
+                        "san": "Nxd5",
+                        "wrong_hint": "The correct move is Nxd5."
+                      },
+                      {
+                        "comment": "C6 loses to Nf6",
+                        "san": "Nd7",
+                        "wrong_hint": "The correct move is Nd7."
+                      }
+                    ]
+                  }
+                ],
+                "comment": "If d6, Qb3 Qe7 Nc3 \nor Qe7 Nf3 Qxe4 Kf1",
+                "san": "Bb4+",
+                "wrong_hint": "The correct move is Bb4+."
+              },
+              {
+                "comment": "",
+                "san": "Nc3",
+                "wrong_hint": "The correct move is Nc3."
+              },
+              {
+                "branches": [
+                  {
+                    "label": "Qe7",
+                    "moves": [
+                      {
+                        "comment": "",
+                        "san": "Qe7",
+                        "wrong_hint": "The correct move is Qe7."
+                      },
+                      {
+                        "comment": "",
+                        "san": "Ne2",
+                        "wrong_hint": "The correct move is Ne2."
+                      },
+                      {
+                        "comment": "If Qxe4 Qb3!",
+                        "san": "Nf6",
+                        "wrong_hint": "The correct move is Nf6."
+                      },
+                      {
+                        "comment": "",
+                        "san": "O-O",
+                        "wrong_hint": "The correct move is O-O."
+                      }
+                    ]
+                  }
+                ],
+                "comment": "",
+                "san": "Nf6",
+                "wrong_hint": "The correct move is Nf6."
+              },
+              {
+                "comment": "",
+                "san": "Qb3",
+                "wrong_hint": "The correct move is Qb3."
+              },
+              {
+                "comment": "",
+                "san": "Qe7",
+                "wrong_hint": "The correct move is Qe7."
+              },
+              {
+                "comment": "",
+                "san": "Ne2",
+                "wrong_hint": "The correct move is Ne2."
+              },
+              {
+                "comment": "",
+                "san": "O-O",
+                "wrong_hint": "The correct move is O-O."
+              },
+              {
+                "comment": "",
+                "san": "O-O",
+                "wrong_hint": "The correct move is O-O."
+              },
+              {
+                "comment": "",
+                "san": "Nc6",
+                "wrong_hint": "The correct move is Nc6."
+              },
+              {
+                "comment": "",
+                "san": "Nd5",
+                "wrong_hint": "The correct move is Nd5."
+              },
+              {
+                "comment": "",
+                "san": "Nxd5",
+                "wrong_hint": "The correct move is Nxd5."
+              },
+              {
+                "comment": "",
+                "san": "Bxd5",
+                "wrong_hint": "The correct move is Bxd5."
+              },
+              {
+                "comment": "",
+                "san": "d6",
+                "wrong_hint": "The correct move is d6."
+              },
+              {
+                "comment": "",
+                "san": "Qg3",
+                "wrong_hint": "The correct move is Qg3."
+              }
+            ]
+          }
+        ],
+        "comment": "",
+        "san": "d5",
+        "wrong_hint": "The correct move is d5."
+      },
+      {
+        "comment": "",
+        "san": "exd5",
+        "wrong_hint": "The correct move is exd5."
+      },
+      {
+        "comment": "",
+        "san": "Qxd5",
+        "wrong_hint": "The correct move is Qxd5."
+      },
+      {
+        "comment": "",
+        "san": "cxd4",
+        "wrong_hint": "The correct move is cxd4."
+      },
+      {
+        "comment": "",
+        "san": "Nc6",
+        "wrong_hint": "The correct move is Nc6."
+      },
+      {
+        "comment": "Plan Nc3, Be2, O-O",
+        "san": "Nf3",
+        "wrong_hint": "The correct move is Nf3."
+      },
+      {
+        "comment": "If Nf6, Be2, then if Bb4 and Bg4, O-O strong and aim for d5",
+        "san": "Bb4+",
+        "wrong_hint": "The correct move is Bb4+."
+      },
+      {
+        "comment": "",
+        "san": "Nc3",
+        "wrong_hint": "The correct move is Nc3."
+      },
+      {
+        "comment": "",
+        "san": "Bg4",
+        "wrong_hint": "The correct move is Bg4."
+      },
+      {
+        "comment": "",
+        "san": "Be2",
+        "wrong_hint": "The correct move is Be2."
+      },
+      {
+        "comment": "",
+        "san": "Bxf3",
+        "wrong_hint": "The correct move is Bxf3."
+      },
+      {
+        "comment": "",
+        "san": "Bxf3",
+        "wrong_hint": "The correct move is Bxf3."
+      },
+      {
+        "branches": [
+          {
+            "label": "Variation 1",
+            "moves": [
+              {
+                "comment": "Qd7",
+                "san": "Qd7",
+                "wrong_hint": "The correct move is Qd7."
+              },
+              {
+                "comment": "And aim d5",
+                "san": "O-O",
+                "wrong_hint": "The correct move is O-O."
+              }
+            ]
+          }
+        ],
+        "comment": "Qxd4 loses the queen!",
+        "san": "Qc4",
+        "wrong_hint": "The correct move is Qc4."
+      },
+      {
+        "comment": "Aim for endgame",
+        "san": "Qb3",
+        "wrong_hint": "The correct move is Qb3."
+      }
+    ]
+  },
+  {
+    "id": "alekhine_chase_variation",
+    "name": "Alekhine --Chase variation",
+    "eco": "",
+    "category": "Semi-Open Games (1.e4)",
     "description": "",
     "moves": [
       {
@@ -6034,29 +6983,240 @@
         "wrong_hint": "The correct move is e4."
       },
       {
+        "san": "Nf6",
+        "comment": "",
+        "wrong_hint": "The correct move is Nf6."
+      },
+      {
         "san": "e5",
         "comment": "",
         "wrong_hint": "The correct move is e5."
       },
       {
-        "san": "d4",
+        "san": "Nd5",
         "comment": "",
-        "wrong_hint": "The correct move is d4."
+        "wrong_hint": "The correct move is Nd5."
       },
       {
-        "san": "exd4",
+        "san": "c4",
         "comment": "",
-        "wrong_hint": "The correct move is exd4."
+        "wrong_hint": "The correct move is c4."
       },
       {
-        "san": "c3",
+        "san": "Nb6",
         "comment": "",
-        "wrong_hint": "The correct move is c3."
+        "wrong_hint": "The correct move is Nb6."
       },
       {
-        "san": "d5",
+        "san": "c5",
+        "comment": "If a4 ...a5",
+        "wrong_hint": "The correct move is c5."
+      },
+      {
+        "san": "Nd5",
         "comment": "",
-        "wrong_hint": "The correct move is d5.",
+        "wrong_hint": "The correct move is Nd5."
+      },
+      {
+        "san": "Nc3",
+        "comment": "",
+        "wrong_hint": "The correct move is Nc3.",
+        "branches": [
+          {
+            "label": "Bc4",
+            "moves": [
+              {
+                "san": "Bc4",
+                "comment": "Sam thinks less good b/c White doesn't want to exchange that bishop",
+                "wrong_hint": "The correct move is Bc4."
+              },
+              {
+                "san": "e6",
+                "comment": "",
+                "wrong_hint": "The correct move is e6."
+              },
+              {
+                "san": "d4",
+                "comment": "",
+                "wrong_hint": "The correct move is d4."
+              },
+              {
+                "san": "b6",
+                "comment": "",
+                "wrong_hint": "The correct move is b6."
+              },
+              {
+                "san": "cxb6",
+                "comment": "",
+                "wrong_hint": "The correct move is cxb6.",
+                "branches": [
+                  {
+                    "label": "Variation 1",
+                    "moves": [
+                      {
+                        "san": "Bxd5",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Bxd5."
+                      },
+                      {
+                        "san": "exd5",
+                        "comment": "",
+                        "wrong_hint": "The correct move is exd5."
+                      },
+                      {
+                        "san": "cxb6",
+                        "comment": "",
+                        "wrong_hint": "The correct move is cxb6."
+                      },
+                      {
+                        "san": "axb6",
+                        "comment": "",
+                        "wrong_hint": "The correct move is axb6."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "san": "axb6",
+                "comment": "",
+                "wrong_hint": "The correct move is axb6."
+              },
+              {
+                "san": "Nf3",
+                "comment": "",
+                "wrong_hint": "The correct move is Nf3."
+              },
+              {
+                "san": "Ba6",
+                "comment": "",
+                "wrong_hint": "The correct move is Ba6."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "san": "e6",
+        "comment": "",
+        "wrong_hint": "The correct move is e6."
+      },
+      {
+        "san": "Bc4",
+        "comment": "remember white's white bishop is best piece, try to exchange it!",
+        "wrong_hint": "The correct move is Bc4.",
+        "branches": [
+          {
+            "label": "Variation 1",
+            "moves": [
+              {
+                "san": "d4",
+                "comment": "",
+                "wrong_hint": "The correct move is d4."
+              },
+              {
+                "san": "Nxc3",
+                "comment": "",
+                "wrong_hint": "The correct move is Nxc3."
+              },
+              {
+                "san": "bxc3",
+                "comment": "",
+                "wrong_hint": "The correct move is bxc3."
+              },
+              {
+                "san": "b6",
+                "comment": "",
+                "wrong_hint": "The correct move is b6."
+              },
+              {
+                "san": "cxb6",
+                "comment": "",
+                "wrong_hint": "The correct move is cxb6."
+              },
+              {
+                "san": "axb6",
+                "comment": "",
+                "wrong_hint": "The correct move is axb6."
+              },
+              {
+                "san": "Nf3",
+                "comment": "",
+                "wrong_hint": "The correct move is Nf3."
+              },
+              {
+                "san": "Ba6",
+                "comment": "",
+                "wrong_hint": "The correct move is Ba6."
+              }
+            ]
+          },
+          {
+            "label": "Nxd5",
+            "moves": [
+              {
+                "san": "Nxd5",
+                "comment": "",
+                "wrong_hint": "The correct move is Nxd5."
+              },
+              {
+                "san": "exd5",
+                "comment": "",
+                "wrong_hint": "The correct move is exd5."
+              },
+              {
+                "san": "d4",
+                "comment": "",
+                "wrong_hint": "The correct move is d4."
+              },
+              {
+                "san": "d6",
+                "comment": "Not b6 like in other variation because here knights not bishops have been exchanged which is better for W",
+                "wrong_hint": "The correct move is d6."
+              },
+              {
+                "san": "cxd6",
+                "comment": "",
+                "wrong_hint": "The correct move is cxd6."
+              },
+              {
+                "san": "cxd6",
+                "comment": "",
+                "wrong_hint": "The correct move is cxd6."
+              },
+              {
+                "san": "Nf3",
+                "comment": "",
+                "wrong_hint": "The correct move is Nf3."
+              },
+              {
+                "san": "dxe5",
+                "comment": "",
+                "wrong_hint": "The correct move is dxe5."
+              },
+              {
+                "san": "Nxe5",
+                "comment": "",
+                "wrong_hint": "The correct move is Nxe5."
+              },
+              {
+                "san": "Qb6",
+                "comment": "threatens to win a pawn with Bb4",
+                "wrong_hint": "The correct move is Qb6."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "san": "Nxc3",
+        "comment": "",
+        "wrong_hint": "The correct move is Nxc3."
+      },
+      {
+        "san": "bxc3",
+        "comment": "",
+        "wrong_hint": "The correct move is bxc3.",
         "branches": [
           {
             "label": "Variation 1",
@@ -6067,31 +7227,393 @@
                 "wrong_hint": "The correct move is dxc3."
               },
               {
-                "san": "Bc4",
-                "comment": "The real gambit!",
-                "wrong_hint": "The correct move is Bc4."
+                "san": "Nc6",
+                "comment": "",
+                "wrong_hint": "The correct move is Nc6."
               },
               {
-                "san": "cxb2",
-                "comment": "If d6, Nf3 Nc6 O-O Nf6 Qb3",
-                "wrong_hint": "The correct move is cxb2."
+                "san": "Bf4",
+                "comment": "",
+                "wrong_hint": "The correct move is Bf4."
               },
               {
-                "san": "Bxb2",
-                "comment": "Big goal is Qb3, Nf2, O-O, Nc3 or Nd2",
-                "wrong_hint": "The correct move is Bxb2."
+                "san": "Bxc5",
+                "comment": "",
+                "wrong_hint": "The correct move is Bxc5."
               },
               {
-                "san": "Bb4+",
-                "comment": "If d6, Qb3 Qe7 Nc3 \nor Qe7 Nf3 Qxe4 Kf1",
-                "wrong_hint": "The correct move is Bb4+.",
+                "san": "Qg4",
+                "comment": "",
+                "wrong_hint": "The correct move is Qg4."
+              },
+              {
+                "san": "g5",
+                "comment": "",
+                "wrong_hint": "The correct move is g5."
+              },
+              {
+                "san": "Bxg5",
+                "comment": "",
+                "wrong_hint": "The correct move is Bxg5."
+              },
+              {
+                "san": "Rg8",
+                "comment": "",
+                "wrong_hint": "The correct move is Rg8."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "san": "d5",
+        "comment": "",
+        "wrong_hint": "The correct move is d5."
+      },
+      {
+        "san": "cxd6",
+        "comment": "",
+        "wrong_hint": "The correct move is cxd6."
+      },
+      {
+        "san": "cxd6",
+        "comment": "",
+        "wrong_hint": "The correct move is cxd6."
+      }
+    ]
+  },
+  {
+    "id": "alekhine_punish_nc3",
+    "name": "Alekhine --Punish Nc3",
+    "eco": "",
+    "category": "Other",
+    "description": "",
+    "moves": [
+      {
+        "san": "e4",
+        "comment": "",
+        "wrong_hint": "The correct move is e4."
+      },
+      {
+        "san": "Nc6",
+        "comment": "should be Nf6...",
+        "wrong_hint": "The correct move is Nc6.",
+        "branches": [
+          {
+            "label": "Other is main line but I reversed knight moves... Should be Nf6",
+            "moves": [
+              {
+                "san": "Nf6",
+                "comment": "",
+                "wrong_hint": "The correct move is Nf6."
+              },
+              {
+                "san": "Nc3",
+                "comment": "",
+                "wrong_hint": "The correct move is Nc3."
+              },
+              {
+                "san": "e5",
+                "comment": "",
+                "wrong_hint": "The correct move is e5."
+              },
+              {
+                "san": "f4",
+                "comment": "",
+                "wrong_hint": "The correct move is f4.",
                 "branches": [
                   {
                     "label": "Variation 1",
                     "moves": [
                       {
+                        "san": "Bc4",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Bc4."
+                      },
+                      {
+                        "san": "Nxe4",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Nxe4."
+                      },
+                      {
+                        "san": "Qh5",
+                        "comment": "If Nxe4 d5; if Bxf7+ Kxf7 Nxe4 d5",
+                        "wrong_hint": "The correct move is Qh5."
+                      },
+                      {
+                        "san": "Nd6",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Nd6."
+                      },
+                      {
+                        "san": "Bb3",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Bb3.",
+                        "branches": [
+                          {
+                            "label": "Variation 1",
+                            "moves": [
+                              {
+                                "san": "Qxe5+",
+                                "comment": "",
+                                "wrong_hint": "The correct move is Qxe5+."
+                              },
+                              {
+                                "san": "Qe7",
+                                "comment": "",
+                                "wrong_hint": "The correct move is Qe7."
+                              },
+                              {
+                                "san": "Qxe7+",
+                                "comment": "",
+                                "wrong_hint": "The correct move is Qxe7+."
+                              },
+                              {
+                                "san": "Bxe7",
+                                "comment": "",
+                                "wrong_hint": "The correct move is Bxe7."
+                              },
+                              {
+                                "san": "Bb3",
+                                "comment": "",
+                                "wrong_hint": "The correct move is Bb3."
+                              },
+                              {
+                                "san": "Nf5",
+                                "comment": "aim c6 d5 Nd4",
+                                "wrong_hint": "The correct move is Nf5."
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "san": "Nc6",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Nc6."
+                      },
+                      {
+                        "san": "Nb5",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Nb5."
+                      },
+                      {
+                        "san": "g6",
+                        "comment": "",
+                        "wrong_hint": "The correct move is g6."
+                      },
+                      {
+                        "san": "Qf3",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Qf3."
+                      },
+                      {
+                        "san": "f5",
+                        "comment": "",
+                        "wrong_hint": "The correct move is f5."
+                      },
+                      {
+                        "san": "Qd5",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Qd5."
+                      },
+                      {
+                        "san": "Qe7",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Qe7."
+                      },
+                      {
+                        "san": "Nxc7+",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Nxc7+."
+                      },
+                      {
+                        "san": "Kd8",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Kd8."
+                      },
+                      {
+                        "san": "Nxa8",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Nxa8."
+                      },
+                      {
+                        "san": "b6",
+                        "comment": "aim Bb7 Nd4",
+                        "wrong_hint": "The correct move is b6."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "san": "d5",
+                "comment": "",
+                "wrong_hint": "The correct move is d5."
+              },
+              {
+                "san": "fxe5",
+                "comment": "",
+                "wrong_hint": "The correct move is fxe5."
+              },
+              {
+                "san": "Nxe4",
+                "comment": "",
+                "wrong_hint": "The correct move is Nxe4."
+              },
+              {
+                "san": "Nf3",
+                "comment": "",
+                "wrong_hint": "The correct move is Nf3."
+              },
+              {
+                "san": "Be7",
+                "comment": "",
+                "wrong_hint": "The correct move is Be7."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "san": "Nc3",
+        "comment": "",
+        "wrong_hint": "The correct move is Nc3."
+      },
+      {
+        "san": "e5",
+        "comment": "",
+        "wrong_hint": "The correct move is e5."
+      },
+      {
+        "san": "Nf3",
+        "comment": "",
+        "wrong_hint": "The correct move is Nf3."
+      },
+      {
+        "san": "Nf6",
+        "comment": "I transposed accidentally",
+        "wrong_hint": "The correct move is Nf6."
+      },
+      {
+        "san": "d4",
+        "comment": "",
+        "wrong_hint": "The correct move is d4.",
+        "branches": [
+          {
+            "label": "Bc4",
+            "moves": [
+              {
+                "san": "Bc4",
+                "comment": "",
+                "wrong_hint": "The correct move is Bc4."
+              },
+              {
+                "san": "Nxe4",
+                "comment": "",
+                "wrong_hint": "The correct move is Nxe4."
+              },
+              {
+                "san": "Bxf7+",
+                "comment": "",
+                "wrong_hint": "The correct move is Bxf7+."
+              },
+              {
+                "san": "Kxf7",
+                "comment": "",
+                "wrong_hint": "The correct move is Kxf7."
+              },
+              {
+                "san": "Nxe4",
+                "comment": "",
+                "wrong_hint": "The correct move is Nxe4."
+              },
+              {
+                "san": "d5",
+                "comment": "",
+                "wrong_hint": "The correct move is d5."
+              },
+              {
+                "san": "Neg5+",
+                "comment": "",
+                "wrong_hint": "The correct move is Neg5+."
+              },
+              {
+                "san": "Kg8",
+                "comment": "aim h7 Bg4",
+                "wrong_hint": "The correct move is Kg8."
+              }
+            ]
+          },
+          {
+            "label": "Bb5",
+            "moves": [
+              {
+                "san": "Bb5",
+                "comment": "best for white",
+                "wrong_hint": "The correct move is Bb5."
+              },
+              {
+                "san": "Nd4",
+                "comment": "",
+                "wrong_hint": "The correct move is Nd4."
+              },
+              {
+                "san": "Nxe5",
+                "comment": "",
+                "wrong_hint": "The correct move is Nxe5.",
+                "branches": [
+                  {
+                    "label": "Nxd4",
+                    "moves": [
+                      {
+                        "san": "Nxd4",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Nxd4."
+                      },
+                      {
+                        "san": "exd4",
+                        "comment": "",
+                        "wrong_hint": "The correct move is exd4."
+                      },
+                      {
+                        "san": "e5",
+                        "comment": "",
+                        "wrong_hint": "The correct move is e5."
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Variation 2",
+                    "moves": [
+                      {
+                        "san": "Bc4",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Bc4."
+                      },
+                      {
+                        "san": "Bc5",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Bc5."
+                      },
+                      {
+                        "san": "Nxe5",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Nxe5."
+                      },
+                      {
+                        "san": "Qe7",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Qe7."
+                      },
+                      {
+                        "san": "Nf3",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Nf3."
+                      },
+                      {
                         "san": "d5",
-                        "comment": "d5",
+                        "comment": "",
                         "wrong_hint": "The correct move is d5."
                       },
                       {
@@ -6100,75 +7622,78 @@
                         "wrong_hint": "The correct move is Bxd5."
                       },
                       {
-                        "san": "Nf6",
+                        "san": "Bg4",
                         "comment": "",
-                        "wrong_hint": "The correct move is Nf6."
-                      },
-                      {
-                        "san": "Nc3",
-                        "comment": "More daring... Also consider Bxf7 and trade queens",
-                        "wrong_hint": "The correct move is Nc3."
-                      },
-                      {
-                        "san": "Nxd5",
-                        "comment": "forced",
-                        "wrong_hint": "The correct move is Nxd5."
-                      },
-                      {
-                        "san": "Nxd5",
-                        "comment": "",
-                        "wrong_hint": "The correct move is Nxd5."
-                      },
-                      {
-                        "san": "Nd7",
-                        "comment": "C6 loses to Nf6",
-                        "wrong_hint": "The correct move is Nd7."
+                        "wrong_hint": "The correct move is Bg4."
                       }
                     ]
-                  }
-                ]
-              },
-              {
-                "san": "Nc3",
-                "comment": "",
-                "wrong_hint": "The correct move is Nc3."
-              },
-              {
-                "san": "Nf6",
-                "comment": "",
-                "wrong_hint": "The correct move is Nf6.",
-                "branches": [
+                  },
                   {
-                    "label": "Qe7",
+                    "label": "Variation 3",
                     "moves": [
                       {
-                        "san": "Qe7",
+                        "san": "Ba4",
                         "comment": "",
-                        "wrong_hint": "The correct move is Qe7."
+                        "wrong_hint": "The correct move is Ba4."
                       },
                       {
-                        "san": "Ne2",
+                        "san": "Bc5",
                         "comment": "",
-                        "wrong_hint": "The correct move is Ne2."
+                        "wrong_hint": "The correct move is Bc5."
                       },
                       {
-                        "san": "Nf6",
-                        "comment": "If Qxe4 Qb3!",
-                        "wrong_hint": "The correct move is Nf6."
+                        "san": "Nxe5",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Nxe5."
                       },
                       {
                         "san": "O-O",
                         "comment": "",
                         "wrong_hint": "The correct move is O-O."
+                      },
+                      {
+                        "san": "Nd3",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Nd3."
+                      },
+                      {
+                        "san": "Bb6",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Bb6."
+                      },
+                      {
+                        "san": "e5",
+                        "comment": "",
+                        "wrong_hint": "The correct move is e5."
+                      },
+                      {
+                        "san": "c6",
+                        "comment": "",
+                        "wrong_hint": "The correct move is c6."
+                      },
+                      {
+                        "san": "exf6",
+                        "comment": "",
+                        "wrong_hint": "The correct move is exf6."
+                      },
+                      {
+                        "san": "Re8+",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Re8+."
+                      },
+                      {
+                        "san": "Kf1",
+                        "comment": "",
+                        "wrong_hint": "The correct move is Kf1."
+                      },
+                      {
+                        "san": "Qxf6",
+                        "comment": "aim d5 etc",
+                        "wrong_hint": "The correct move is Qxf6."
                       }
                     ]
                   }
                 ]
-              },
-              {
-                "san": "Qb3",
-                "comment": "",
-                "wrong_hint": "The correct move is Qb3."
               },
               {
                 "san": "Qe7",
@@ -6176,135 +7701,43 @@
                 "wrong_hint": "The correct move is Qe7."
               },
               {
-                "san": "Ne2",
+                "san": "f4",
                 "comment": "",
-                "wrong_hint": "The correct move is Ne2."
+                "wrong_hint": "The correct move is f4."
               },
               {
-                "san": "O-O",
+                "san": "Nxb5",
                 "comment": "",
-                "wrong_hint": "The correct move is O-O."
+                "wrong_hint": "The correct move is Nxb5."
               },
               {
-                "san": "O-O",
+                "san": "Nxb5",
                 "comment": "",
-                "wrong_hint": "The correct move is O-O."
-              },
-              {
-                "san": "Nc6",
-                "comment": "",
-                "wrong_hint": "The correct move is Nc6."
-              },
-              {
-                "san": "Nd5",
-                "comment": "",
-                "wrong_hint": "The correct move is Nd5."
-              },
-              {
-                "san": "Nxd5",
-                "comment": "",
-                "wrong_hint": "The correct move is Nxd5."
-              },
-              {
-                "san": "Bxd5",
-                "comment": "",
-                "wrong_hint": "The correct move is Bxd5."
+                "wrong_hint": "The correct move is Nxb5."
               },
               {
                 "san": "d6",
                 "comment": "",
                 "wrong_hint": "The correct move is d6."
-              },
-              {
-                "san": "Qg3",
-                "comment": "",
-                "wrong_hint": "The correct move is Qg3."
               }
             ]
           }
         ]
       },
       {
-        "san": "exd5",
+        "san": "exd4",
         "comment": "",
-        "wrong_hint": "The correct move is exd5."
+        "wrong_hint": "The correct move is exd4."
       },
       {
-        "san": "Qxd5",
+        "san": "Nxd4",
         "comment": "",
-        "wrong_hint": "The correct move is Qxd5."
+        "wrong_hint": "The correct move is Nxd4."
       },
       {
-        "san": "cxd4",
+        "san": "Bb4",
         "comment": "",
-        "wrong_hint": "The correct move is cxd4."
-      },
-      {
-        "san": "Nc6",
-        "comment": "",
-        "wrong_hint": "The correct move is Nc6."
-      },
-      {
-        "san": "Nf3",
-        "comment": "Plan Nc3, Be2, O-O",
-        "wrong_hint": "The correct move is Nf3."
-      },
-      {
-        "san": "Bb4+",
-        "comment": "If Nf6, Be2, then if Bb4 and Bg4, O-O strong and aim for d5",
-        "wrong_hint": "The correct move is Bb4+."
-      },
-      {
-        "san": "Nc3",
-        "comment": "",
-        "wrong_hint": "The correct move is Nc3."
-      },
-      {
-        "san": "Bg4",
-        "comment": "",
-        "wrong_hint": "The correct move is Bg4."
-      },
-      {
-        "san": "Be2",
-        "comment": "",
-        "wrong_hint": "The correct move is Be2."
-      },
-      {
-        "san": "Bxf3",
-        "comment": "",
-        "wrong_hint": "The correct move is Bxf3."
-      },
-      {
-        "san": "Bxf3",
-        "comment": "",
-        "wrong_hint": "The correct move is Bxf3."
-      },
-      {
-        "san": "Qc4",
-        "comment": "Qxd4 loses the queen!",
-        "wrong_hint": "The correct move is Qc4.",
-        "branches": [
-          {
-            "label": "Variation 1",
-            "moves": [
-              {
-                "san": "Qd7",
-                "comment": "Qd7",
-                "wrong_hint": "The correct move is Qd7."
-              },
-              {
-                "san": "O-O",
-                "comment": "And aim d5",
-                "wrong_hint": "The correct move is O-O."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "san": "Qb3",
-        "comment": "Aim for endgame",
-        "wrong_hint": "The correct move is Qb3."
+        "wrong_hint": "The correct move is Bb4."
       }
     ]
   }
